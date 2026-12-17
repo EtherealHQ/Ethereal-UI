@@ -43,8 +43,8 @@ const DEFAULT_CATEGORIES: SchedulerCategoryOption[] = [
     id: "release",
     label: "Release Milestone",
     pillClass:
-      "bg-blue-600 text-white dark:bg-blue-500 dark:text-white font-medium",
-    dotClass: "bg-blue-600 dark:bg-blue-400",
+      "bg-primary text-primary-foreground dark:bg-blue-500 dark:text-white font-medium",
+    dotClass: "bg-primary dark:bg-blue-400",
   },
   {
     id: "sync",
@@ -70,7 +70,7 @@ const DEFAULT_CATEGORIES: SchedulerCategoryOption[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 1: CalendarDayCell                                   */
+/* Modular Sub-Component 1: CalendarDayCell */
 /* -------------------------------------------------------------------------- */
 
 export interface CalendarDayCellProps
@@ -106,7 +106,7 @@ export const CalendarDayCell = React.forwardRef<
             ? "border-blue-500/70 bg-blue-50/40 shadow-2xs dark:border-blue-500/50 dark:bg-blue-500/10"
             : events.length > 0
               ? "border-zinc-200/90 bg-zinc-50/50 hover:border-zinc-300 hover:bg-zinc-100/70 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/60"
-              : "border-zinc-200/60 bg-white hover:bg-zinc-50 dark:border-zinc-800/60 dark:bg-zinc-950 dark:hover:bg-zinc-900/50",
+              : "border-zinc-200/60 bg-background hover:bg-zinc-50 dark:border-zinc-800/60 dark:hover:bg-zinc-900/50",
           className
         )}
         {...props}
@@ -115,8 +115,8 @@ export const CalendarDayCell = React.forwardRef<
           className={cn(
             "text-[11px] font-mono font-semibold",
             selected
-              ? "text-blue-600 dark:text-blue-400"
-              : "text-zinc-500 dark:text-zinc-400"
+              ? "text-primary"
+              : "text-muted-foreground"
           )}
         >
           {day}
@@ -150,7 +150,7 @@ export const CalendarDayCell = React.forwardRef<
                 className={cn(
                   "truncate rounded px-1.5 py-0.5 text-[10px]",
                   cat?.pillClass ||
-                    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                    "bg-muted text-zinc-700 dark:text-zinc-300"
                 )}
               >
                 {ev.title}
@@ -165,7 +165,7 @@ export const CalendarDayCell = React.forwardRef<
 CalendarDayCell.displayName = "CalendarDayCell";
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 2: DayAgendaCard                                     */
+/* Modular Sub-Component 2: DayAgendaCard */
 /* -------------------------------------------------------------------------- */
 
 export interface DayAgendaCardProps
@@ -183,7 +183,7 @@ export const DayAgendaCard = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "rounded-xl border border-zinc-200 bg-zinc-50/50 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/40",
+        "rounded-xl border border-border bg-zinc-50/50 p-3.5 dark:bg-zinc-950/40",
         className
       )}
       {...props}
@@ -210,7 +210,7 @@ export const DayAgendaCard = React.forwardRef<
               })}
             </div>
           ) : (
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs text-muted-foreground">
               No events scheduled on Day {day}.
             </span>
           )}
@@ -222,7 +222,7 @@ export const DayAgendaCard = React.forwardRef<
 DayAgendaCard.displayName = "DayAgendaCard";
 
 /* -------------------------------------------------------------------------- */
-/* Composed Block: EventSchedulerBlock                                        */
+/* Composed Block: EventSchedulerBlock */
 /* -------------------------------------------------------------------------- */
 
 export interface EventSchedulerBlockProps
@@ -354,7 +354,7 @@ export function EventSchedulerBlock({
   return (
     <div
       className={cn(
-        "w-full rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-5",
+        "w-full rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-6 shadow-xs dark:border-zinc-800 space-y-5",
         className
       )}
       {...props}
@@ -363,8 +363,8 @@ export function EventSchedulerBlock({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-zinc-200/80 dark:border-zinc-800">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Calendar className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-            <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <Calendar className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
               {title || `${monthLabel} — Release & Shift Scheduler`}
             </h3>
             <Badge variant="blue" className="font-mono text-[10px]">
@@ -372,7 +372,7 @@ export function EventSchedulerBlock({
             </Badge>
           </div>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {subtitle}
             </p>
           )}

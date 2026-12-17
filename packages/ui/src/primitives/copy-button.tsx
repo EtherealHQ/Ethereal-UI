@@ -46,7 +46,7 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
         onClick={handleCopy}
         aria-label={copied ? copiedLabel : label}
         className={cn(
-          "inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white p-2 text-xs font-medium text-zinc-700 shadow-2xs hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 transition-colors cursor-pointer",
+          "inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-card p-2 text-xs font-medium text-zinc-700 shadow-2xs hover:bg-accent dark:text-zinc-300 transition-colors cursor-pointer",
           copied && "text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800",
           className
         )}

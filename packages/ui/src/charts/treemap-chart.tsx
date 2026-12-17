@@ -20,7 +20,7 @@ const DEFAULT_TREEMAP_ITEMS: TreemapItem[] = [
     label: "Elastic Kubernetes (EKS)",
     value: 42,
     formatted: "$18,450/mo",
-    accentColor: "#2563eb",
+    accentColor: "var(--primary)",
     bgClass: "bg-blue-50/70 dark:bg-blue-950/40",
     borderClass: "border-blue-200 dark:border-blue-900/60 hover:border-blue-400 dark:hover:border-blue-700",
   },
@@ -76,23 +76,23 @@ export const TreemapStatisticChart: React.FC<TreemapStatisticChartProps> = ({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 select-none",
+        "rounded-2xl border border-border bg-card p-5 shadow-xs select-none",
         className
       )}
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800/80">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Grid className="h-4 w-4 text-indigo-500" />
             {title}
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {subtitle}
           </p>
         </div>
         <div className="text-left sm:text-right">
           <span className="text-[10px] font-semibold uppercase text-zinc-400 dark:text-zinc-500">Total Run Rate</span>
-          <div className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">
+          <div className="font-mono text-sm font-bold text-foreground">
             {totalSpend}
           </div>
         </div>
@@ -110,23 +110,23 @@ export const TreemapStatisticChart: React.FC<TreemapStatisticChartProps> = ({
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: items[0]?.accentColor || "#2563eb" }} />
-                <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
+                <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: items[0]?.accentColor || "var(--primary)" }} />
+                <span className="text-xs font-bold text-foreground tracking-tight">
                   {items[0]?.label}
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-zinc-600 dark:text-zinc-300 font-medium">
+              <p className="mt-1 text-[11px] text-muted-foreground font-medium">
                 {items[0]?.value}% of total infrastructure footprint
               </p>
             </div>
             <span
               className="inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-bold text-white shadow-2xs shrink-0"
-              style={{ backgroundColor: items[0]?.accentColor || "#2563eb" }}
+              style={{ backgroundColor: items[0]?.accentColor || "var(--primary)" }}
             >
               {items[0]?.value}%
             </span>
           </div>
-          <div className="font-mono text-base font-bold text-zinc-900 dark:text-zinc-100 pt-3">
+          <div className="font-mono text-base font-bold text-foreground pt-3">
             {items[0]?.formatted}
           </div>
         </div>
@@ -143,11 +143,11 @@ export const TreemapStatisticChart: React.FC<TreemapStatisticChartProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: items[1]?.accentColor || "#4f46e5" }} />
-                <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                <span className="text-xs font-bold text-foreground">
                   {items[1]?.label}
                 </span>
               </div>
-              <p className="mt-0.5 text-[10px] text-zinc-600 dark:text-zinc-300 font-medium">
+              <p className="mt-0.5 text-[10px] text-muted-foreground font-medium">
                 {items[1]?.value}% allocation
               </p>
             </div>
@@ -158,7 +158,7 @@ export const TreemapStatisticChart: React.FC<TreemapStatisticChartProps> = ({
               {items[1]?.value}%
             </span>
           </div>
-          <div className="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 pt-2">
+          <div className="font-mono text-xs font-bold text-foreground pt-2">
             {items[1]?.formatted}
           </div>
         </div>
@@ -176,7 +176,7 @@ export const TreemapStatisticChart: React.FC<TreemapStatisticChartProps> = ({
             >
               <div className="flex sm:flex-col items-center sm:items-center justify-between sm:justify-start gap-1">
                 <span
-                  className="text-[10px] font-bold text-zinc-900 dark:text-zinc-100 truncate w-full"
+                  className="text-[10px] font-bold text-foreground truncate w-full"
                   title={item.label}
                 >
                   {item.label.split(" ")[0]}
@@ -188,7 +188,7 @@ export const TreemapStatisticChart: React.FC<TreemapStatisticChartProps> = ({
                   {item.value}%
                 </span>
               </div>
-              <div className="font-mono text-[10px] font-bold text-zinc-900 dark:text-zinc-100 mt-1">
+              <div className="font-mono text-[10px] font-bold text-foreground mt-1">
                 {item.formatted}
               </div>
             </div>

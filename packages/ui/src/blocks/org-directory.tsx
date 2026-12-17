@@ -41,7 +41,7 @@ export interface EmployeeProfileItem {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 1: EmployeeRosterItem                                */
+/* Modular Sub-Component 1: EmployeeRosterItem */
 /* -------------------------------------------------------------------------- */
 
 export interface EmployeeRosterItemProps
@@ -62,7 +62,7 @@ export const EmployeeRosterItem = React.forwardRef<
         "w-full text-left rounded-2xl border p-3 transition-all flex items-center justify-between gap-3 cursor-pointer",
         selected
           ? "border-blue-500/60 bg-blue-50/40 shadow-2xs dark:border-blue-500/50 dark:bg-blue-500/10"
-          : "border-zinc-200/90 bg-white hover:border-zinc-300 hover:bg-zinc-50/80 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/60",
+          : "border-zinc-200/90 bg-background hover:border-zinc-300 hover:bg-zinc-50/80 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/60",
         className
       )}
       {...props}
@@ -76,14 +76,14 @@ export const EmployeeRosterItem = React.forwardRef<
         />
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+            <span className="text-xs font-semibold text-foreground truncate">
               {employee.name}
             </span>
             <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500 shrink-0">
               {employee.employeeCode}
             </span>
           </div>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+          <p className="text-[11px] text-muted-foreground truncate">
             {employee.role}
           </p>
         </div>
@@ -108,7 +108,7 @@ export const EmployeeRosterItem = React.forwardRef<
 EmployeeRosterItem.displayName = "EmployeeRosterItem";
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 2: ContributorProfileCard                            */
+/* Modular Sub-Component 2: ContributorProfileCard */
 /* -------------------------------------------------------------------------- */
 
 export interface ContributorProfileCardProps
@@ -140,16 +140,16 @@ export const ContributorProfileCard = React.forwardRef<
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                <h4 className="text-sm font-semibold text-foreground truncate">
                   {employee.name}
                 </h4>
                 <Badge variant="blue" className="font-mono text-[10px]">
                   {employee.employeeCode}
                 </Badge>
               </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
+              <p className="text-xs text-muted-foreground truncate">
                 {employee.role} •{" "}
-                <span className="font-mono text-blue-600 dark:text-blue-400">
+                <span className="font-mono text-primary">
                   {employee.handle}
                 </span>
               </p>
@@ -162,27 +162,27 @@ export const ContributorProfileCard = React.forwardRef<
 
         {/* 3 Metric KPI Tiles — Responsive stack on mobile, 3 cols on sm+ */}
         <div className="mt-4 sm:mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          <div className="rounded-xl border border-zinc-200/90 bg-white p-3 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="text-base font-semibold font-mono text-zinc-900 dark:text-zinc-100">
+          <div className="rounded-xl border border-zinc-200/90 bg-background p-3 shadow-2xs dark:border-zinc-800 ">
+            <div className="text-base font-semibold font-mono text-foreground">
               {employee.mrrOrKpiValue}
             </div>
             <div className="mt-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
               {employee.mrrOrKpiLabel}
             </div>
           </div>
-          <div className="rounded-xl border border-zinc-200/90 bg-white p-3 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="text-base font-semibold font-mono text-zinc-900 dark:text-zinc-100">
+          <div className="rounded-xl border border-zinc-200/90 bg-background p-3 shadow-2xs dark:border-zinc-800 ">
+            <div className="text-base font-semibold font-mono text-foreground">
               {employee.commitsOrTasks}
             </div>
-            <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+            <div className="mt-0.5 text-[11px] text-muted-foreground">
               Deliverables (90d)
             </div>
           </div>
-          <div className="rounded-xl border border-zinc-200/90 bg-white p-3 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="text-base font-semibold font-mono text-blue-600 dark:text-blue-400">
+          <div className="rounded-xl border border-zinc-200/90 bg-background p-3 shadow-2xs dark:border-zinc-800 ">
+            <div className="text-base font-semibold font-mono text-primary">
               {employee.attendanceScore}
             </div>
-            <div className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+            <div className="mt-0.5 text-[11px] text-muted-foreground">
               Attendance SLA
             </div>
           </div>
@@ -192,7 +192,7 @@ export const ContributorProfileCard = React.forwardRef<
       {/* 36-cell Activity & Attendance Heatmap */}
       <div className="mt-5 pt-4 border-t border-zinc-200/80 dark:border-zinc-800">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-300">
+          <span className="text-[11px] font-medium text-muted-foreground">
             90-Day Attendance & Output Consistency
           </span>
           <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
@@ -224,7 +224,7 @@ export const ContributorProfileCard = React.forwardRef<
 ContributorProfileCard.displayName = "ContributorProfileCard";
 
 /* -------------------------------------------------------------------------- */
-/* Composed Block: OrgDirectoryBlock                                          */
+/* Composed Block: OrgDirectoryBlock */
 /* -------------------------------------------------------------------------- */
 
 export interface OrgDirectoryBlockProps
@@ -389,7 +389,7 @@ export function OrgDirectoryBlock({
   return (
     <div
       className={cn(
-        "w-full rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-5",
+        "w-full rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-6 shadow-xs dark:border-zinc-800 space-y-5",
         className
       )}
       {...props}
@@ -398,8 +398,8 @@ export function OrgDirectoryBlock({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-zinc-200/80 dark:border-zinc-800">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Users className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-            <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <Users className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
               {title}
             </h3>
             <Badge variant="blue" className="font-mono text-[10px]">
@@ -407,7 +407,7 @@ export function OrgDirectoryBlock({
             </Badge>
           </div>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {subtitle}
             </p>
           )}

@@ -18,11 +18,11 @@ export const Announcement: React.FC<AnnouncementProps> = ({
   <a
     href={href}
     className={cn(
-      "inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-700 shadow-2xs transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800",
+      "inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs text-zinc-700 shadow-2xs transition-colors hover:bg-accent dark:text-zinc-200 ",
       className
     )}
   >
-    <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
+    <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold text-primary">
       {tag}
     </span>
     <span className="font-medium">{title}</span>

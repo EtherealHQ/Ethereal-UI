@@ -23,22 +23,22 @@ export const HeatmapStatisticChart: React.FC<{
   return (
     <div
       className={cn(
-        "w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900",
+        "w-full rounded-2xl border border-border bg-card p-5 shadow-2xs ",
         className
       )}
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Grid className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <Grid className="h-4 w-4 text-primary" />
             {title}
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {subtitle}
           </p>
         </div>
 
-        <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+        <span className="font-mono text-xs text-muted-foreground">
           {hoveredCell !== null
             ? `Day ${hoveredCell + 1}: ${HEATMAP_DATA[hoveredCell] * 6} events`
             : "1,428 total events"}
@@ -55,11 +55,11 @@ export const HeatmapStatisticChart: React.FC<{
             aria-label={`Day ${idx + 1}`}
             className={cn(
               "h-5 w-full rounded-[4px] transition-transform hover:scale-115 cursor-pointer",
-              lvl === 0 && "bg-zinc-100 dark:bg-zinc-800",
+              lvl === 0 && "bg-muted",
               lvl === 1 && "bg-blue-200 dark:bg-blue-950",
               lvl === 2 && "bg-blue-400 dark:bg-blue-800",
-              lvl === 3 && "bg-blue-500 dark:bg-blue-600",
-              lvl === 4 && "bg-blue-600 dark:bg-blue-400"
+              lvl === 3 && "bg-blue-500 dark:bg-primary",
+              lvl === 4 && "bg-primary dark:bg-blue-400"
             )}
           />
         ))}
@@ -69,10 +69,10 @@ export const HeatmapStatisticChart: React.FC<{
         <span>64 days ago</span>
         <div className="flex items-center gap-1">
           <span>Less</span>
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-zinc-100 dark:bg-zinc-800" />
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-muted" />
           <span className="h-2.5 w-2.5 rounded-[2px] bg-blue-200 dark:bg-blue-950" />
           <span className="h-2.5 w-2.5 rounded-[2px] bg-blue-400 dark:bg-blue-800" />
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-blue-600 dark:bg-blue-400" />
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-primary dark:bg-blue-400" />
           <span>More</span>
         </div>
       </div>

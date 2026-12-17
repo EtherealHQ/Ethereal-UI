@@ -22,7 +22,7 @@ export interface SlaMetricBarItem {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 1: SlaRingGaugeCard                                  */
+/* Modular Sub-Component 1: SlaRingGaugeCard */
 /* -------------------------------------------------------------------------- */
 
 export interface SlaRingGaugeCardProps
@@ -77,17 +77,17 @@ export const SlaRingGaugeCard = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "rounded-xl border border-zinc-200 bg-zinc-50/40 p-4 sm:p-5 flex flex-col justify-between dark:border-zinc-800 dark:bg-zinc-950/40",
+          "rounded-xl border border-border bg-zinc-50/40 p-4 sm:p-5 flex flex-col justify-between dark:bg-zinc-950/40",
           className
         )}
         {...props}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <div className="text-xs sm:text-sm font-semibold text-foreground">
               {title}
             </div>
-            <div className="text-xs text-zinc-500 dark:text-zinc-400">
+            <div className="text-xs text-muted-foreground">
               {subtitle}
             </div>
           </div>
@@ -139,7 +139,7 @@ export const SlaRingGaugeCard = React.forwardRef<
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100">
+              <span className="text-2xl font-bold font-mono text-foreground">
                 {score}
               </span>
               <span className="text-[10px] font-medium uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
@@ -152,10 +152,10 @@ export const SlaRingGaugeCard = React.forwardRef<
             {metrics.map((m, idx) => (
               <div key={m.id}>
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="text-zinc-600 dark:text-zinc-400">
+                  <span className="text-muted-foreground">
                     {m.label}
                   </span>
-                  <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                  <span className="font-mono font-medium text-foreground">
                     {m.valueLabel}
                   </span>
                 </div>
@@ -175,7 +175,7 @@ export const SlaRingGaugeCard = React.forwardRef<
 SlaRingGaugeCard.displayName = "SlaRingGaugeCard";
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 2: IncidentAlertRow                                  */
+/* Modular Sub-Component 2: IncidentAlertRow */
 /* -------------------------------------------------------------------------- */
 
 export interface IncidentAlertRowProps
@@ -192,7 +192,7 @@ export const IncidentAlertRow = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "flex items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900",
+        "flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 ",
         className
       )}
       {...props}
@@ -209,10 +209,10 @@ export const IncidentAlertRow = React.forwardRef<
           )}
         />
         <div className="min-w-0">
-          <div className="text-xs font-medium text-zinc-900 dark:text-zinc-100 truncate">
+          <div className="text-xs font-medium text-foreground truncate">
             {alert.title}
           </div>
-          <div className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+          <div className="text-[11px] text-muted-foreground truncate">
             {alert.regionOrCluster} • {alert.timestamp}
           </div>
         </div>
@@ -239,7 +239,7 @@ export const IncidentAlertRow = React.forwardRef<
 IncidentAlertRow.displayName = "IncidentAlertRow";
 
 /* -------------------------------------------------------------------------- */
-/* Composed Block: SystemHealthBlock                                          */
+/* Composed Block: SystemHealthBlock */
 /* -------------------------------------------------------------------------- */
 
 export interface SystemHealthBlockProps
@@ -319,7 +319,7 @@ export function SystemHealthBlock({
   return (
     <div
       className={cn(
-        "w-full rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-5",
+        "w-full rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-6 shadow-xs dark:border-zinc-800 space-y-5",
         className
       )}
       {...props}
@@ -328,8 +328,8 @@ export function SystemHealthBlock({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-zinc-200/80 dark:border-zinc-800">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Activity className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-            <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <Activity className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
               {title}
             </h3>
             <Badge variant="emerald" dot>
@@ -337,7 +337,7 @@ export function SystemHealthBlock({
             </Badge>
           </div>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {subtitle}
             </p>
           )}
@@ -357,7 +357,7 @@ export function SystemHealthBlock({
         <div className="lg:col-span-6 rounded-2xl border border-zinc-200/90 bg-zinc-50/50 p-4 sm:p-5 flex flex-col justify-between dark:border-zinc-800 dark:bg-zinc-900/50">
           <div>
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="text-xs sm:text-sm font-semibold text-foreground">
                 Active Incident Feed
               </span>
               <Badge

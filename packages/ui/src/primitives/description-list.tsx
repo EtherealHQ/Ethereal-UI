@@ -77,30 +77,30 @@ export const DescriptionList = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900",
+          "w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card",
           className
         )}
         {...props}
       >
-        <div className="border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
-          <h3 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <div className="border-b border-border px-5 py-3.5 ">
+          <h3 className="text-xs sm:text-sm font-semibold text-foreground">
             {title}
           </h3>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+          <p className="text-[11px] text-muted-foreground mt-0.5">
             {subtitle}
           </p>
         </div>
 
-        <dl className="divide-y divide-zinc-200 dark:divide-zinc-800">
+        <dl className="divide-y divide-border">
           {items.map((item) => (
             <div
               key={item.label}
               className="flex flex-col gap-1 px-5 py-3 sm:flex-row sm:items-center sm:justify-between"
             >
-              <dt className="text-xs text-zinc-500 dark:text-zinc-400">
+              <dt className="text-xs text-muted-foreground">
                 {item.label}
               </dt>
-              <dd className="flex items-center gap-2 text-xs font-medium text-zinc-900 dark:text-zinc-100">
+              <dd className="flex items-center gap-2 text-xs font-medium text-foreground">
                 <span className={cn(item.mono && "font-mono")}>
                   {item.value}
                 </span>

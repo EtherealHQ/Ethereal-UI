@@ -11,11 +11,11 @@ export const alertVariants = cva(
         default:
           "border-border bg-card text-card-foreground shadow-2xs [&>svg]:text-foreground",
         info:
-          "border-blue-500/20 bg-blue-500/10 text-zinc-900 dark:text-zinc-100 [&>svg]:text-blue-600 dark:[&>svg]:text-blue-400",
+          "border-blue-500/20 bg-blue-500/10 text-foreground [&>svg]:text-blue-600 dark:[&>svg]:text-blue-400",
         success:
-          "border-emerald-500/20 bg-emerald-500/10 text-zinc-900 dark:text-zinc-100 [&>svg]:text-emerald-600 dark:[&>svg]:text-emerald-400",
+          "border-emerald-500/20 bg-emerald-500/10 text-foreground [&>svg]:text-emerald-600 dark:[&>svg]:text-emerald-400",
         warning:
-          "border-amber-500/20 bg-amber-500/10 text-zinc-900 dark:text-zinc-100 [&>svg]:text-amber-600 dark:[&>svg]:text-amber-400",
+          "border-amber-500/20 bg-amber-500/10 text-foreground [&>svg]:text-amber-600 dark:[&>svg]:text-amber-400",
         destructive:
           "border-destructive/25 bg-destructive/10 text-destructive dark:text-rose-200 [&>svg]:text-destructive",
       },

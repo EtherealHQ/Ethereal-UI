@@ -138,15 +138,15 @@ export const AgentProgressBlock = React.forwardRef<
         <div
           ref={ref}
           className={cn(
-            "w-full max-w-md rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-4",
+            "w-full max-w-md rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-5 shadow-xs dark:border-zinc-800 space-y-4",
             className
           )}
           {...props}
         >
           <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
             <div className="flex items-center gap-2">
-              <Terminal className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-              <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              <Terminal className="h-4 w-4 text-primary" />
+              <span className="text-xs font-semibold text-foreground">
                 Streaming Reasoning Trace
               </span>
             </div>
@@ -176,14 +176,14 @@ export const AgentProgressBlock = React.forwardRef<
                     "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs transition-colors cursor-pointer text-left",
                     isCurrent
                       ? "bg-blue-50/80 text-blue-600 font-semibold dark:bg-blue-500/15 dark:text-blue-400"
-                      : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100"
+                      : "text-muted-foreground hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100"
                   )}
                 >
                   <span className="flex items-center gap-2.5">
                     <span
                       className={cn(
                         "text-xs",
-                        isCurrent && "text-blue-600 dark:text-blue-400"
+                        isCurrent && "text-primary"
                       )}
                     >
                       {item.icon}
@@ -196,8 +196,8 @@ export const AgentProgressBlock = React.forwardRef<
             })}
           </div>
 
-          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-3 text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300">
-            <div className="flex items-center gap-1.5 font-mono text-[10px] text-blue-600 dark:text-blue-400 mb-1">
+          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-3 text-[11px] text-muted-foreground dark:border-zinc-800 dark:bg-zinc-900/70 ">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] text-primary mb-1">
               <Terminal className="h-3 w-3" />
               <span>chain-of-thought</span>
             </div>
@@ -212,14 +212,14 @@ export const AgentProgressBlock = React.forwardRef<
         <div
           ref={ref}
           className={cn(
-            "w-full max-w-md rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-3.5",
+            "w-full max-w-md rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-5 shadow-xs dark:border-zinc-800 space-y-3.5",
             className
           )}
           {...props}
         >
           <div className="flex items-center justify-between text-xs font-semibold text-zinc-800 dark:text-zinc-100">
             <span className="flex items-center gap-2">
-              <Search className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+              <Search className="h-3.5 w-3.5 text-primary" />
               <span>Ran 3 registry queries</span>
             </span>
             <Badge variant="emerald" className="font-mono text-[10px]">
@@ -227,7 +227,7 @@ export const AgentProgressBlock = React.forwardRef<
             </Badge>
           </div>
 
-          <div className="ml-1.5 border-l-2 border-zinc-200 pl-3.5 space-y-3 text-xs dark:border-zinc-800">
+          <div className="ml-1.5 border-l-2 border-border pl-3.5 space-y-3 text-xs ">
             <div className="space-y-2">
               <Input
                 value={searchQuery}
@@ -251,13 +251,13 @@ export const AgentProgressBlock = React.forwardRef<
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
+            <div className="flex items-center gap-2 text-muted-foreground">
               <FileCode2 className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
               <span className="truncate">Searched for zero-runtime CSS tokens</span>
             </div>
 
-            <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
-              <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse shrink-0" />
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <span className="h-2 w-2 rounded-full bg-primary animate-pulse shrink-0" />
               <span className="truncate font-medium">
                 Indexing 60+ accessible primitives &amp; agentic blocks...
               </span>
@@ -274,7 +274,7 @@ export const AgentProgressBlock = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "w-full max-w-lg rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-4",
+          "w-full max-w-lg rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-5 shadow-xs dark:border-zinc-800 space-y-4",
           className
         )}
         {...props}
@@ -283,7 +283,7 @@ export const AgentProgressBlock = React.forwardRef<
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="text-xs sm:text-sm font-semibold text-foreground">
                 {activeStep >= steps.length
                   ? "All agent steps completed"
                   : `Executing step ${activeStep} of ${steps.length}...`}
@@ -343,7 +343,7 @@ export const AgentProgressBlock = React.forwardRef<
                 className={cn(
                   "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs transition-colors cursor-pointer text-left",
                   isCurrent
-                    ? "bg-blue-50/80 text-zinc-900 dark:bg-blue-500/15 dark:text-white"
+                    ? "bg-blue-50/80 text-foreground dark:bg-blue-500/15 "
                     : "hover:bg-zinc-100 text-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800/70 dark:hover:text-white"
                 )}
               >
@@ -352,8 +352,8 @@ export const AgentProgressBlock = React.forwardRef<
                     className={cn(
                       "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold transition-colors",
                       done
-                        ? "bg-blue-600 text-white"
-                        : "border border-zinc-300 text-zinc-400 dark:border-zinc-700"
+                        ? "bg-primary text-primary-foreground"
+                        : "border border-border text-zinc-400 "
                     )}
                   >
                     {done ? <Check className="h-3 w-3 stroke-[3]" /> : stepNum}
@@ -381,10 +381,10 @@ export const AgentProgressBlock = React.forwardRef<
         {/* Active Step Telemetry Output */}
         <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-3.5 py-2.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200">
-            <ChevronRight className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-primary" />
             <span>{selectedStepObj.label}</span>
           </div>
-          <p className="mt-1 pl-5 text-[11px] text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 pl-5 text-[11px] text-muted-foreground">
             {selectedStepObj.detail}
           </p>
         </div>

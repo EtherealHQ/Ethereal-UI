@@ -84,7 +84,7 @@ export interface KanbanBoardBlockProps
 
 export const DEFAULT_KANBAN_COLUMNS: KanbanColumnConfig[] = [
   { id: "backlog", title: "Backlog", dotClass: "bg-zinc-400" },
-  { id: "in-progress", title: "In Progress", dotClass: "bg-blue-600" },
+  { id: "in-progress", title: "In Progress", dotClass: "bg-primary" },
   { id: "agent-review", title: "Agent Review", dotClass: "bg-violet-500" },
   { id: "shipped", title: "Shipped", dotClass: "bg-emerald-500" },
 ]
@@ -369,7 +369,7 @@ export const KanbanBoardBlock = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "w-full rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-5",
+          "w-full rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-6 shadow-xs dark:border-zinc-800 space-y-5",
           className
         )}
         {...props}
@@ -378,8 +378,8 @@ export const KanbanBoardBlock = React.forwardRef<
         <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between border-b border-zinc-200/80 pb-4 dark:border-zinc-800">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <FolderKanban className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-              <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+              <FolderKanban className="h-4 w-4 text-primary shrink-0" />
+              <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
                 {title ||
                   (variant === "agent-queue"
                     ? "Autonomous Agent Task Queue"
@@ -389,7 +389,7 @@ export const KanbanBoardBlock = React.forwardRef<
                 {filteredTasks.length} tasks
               </Badge>
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               {subtitle}
             </p>
           </div>
@@ -535,13 +535,13 @@ export const KanbanBoardBlock = React.forwardRef<
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
+                  <div className="flex items-center justify-between rounded-xl border border-border bg-zinc-50/70 p-3 dark:bg-zinc-900/60">
                     <div className="space-y-0.5">
-                      <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
-                        <Bot className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                      <p className="text-xs font-medium text-foreground flex items-center gap-1.5">
+                        <Bot className="h-3.5 w-3.5 text-primary" />
                         <span>Assign to Autonomous AI Agent</span>
                       </p>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                      <p className="text-[11px] text-muted-foreground">
                         Marks this task with the AI Agent badge for automated execution.
                       </p>
                     </div>
@@ -606,7 +606,7 @@ export const KanbanBoardBlock = React.forwardRef<
                     <span
                       className={cn(
                         "h-2 w-2 rounded-full",
-                        col.dotClass || "bg-blue-600"
+                        col.dotClass || "bg-primary"
                       )}
                     />
                     <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
@@ -629,7 +629,7 @@ export const KanbanBoardBlock = React.forwardRef<
                         setDraggedTaskId(null)
                         setDragOverCol(null)
                       }}
-                      className="group rounded-xl border border-zinc-200/90 bg-white p-3 shadow-2xs transition-all hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700 cursor-grab active:cursor-grabbing"
+                      className="group rounded-xl border border-zinc-200/90 bg-background p-3 shadow-2xs transition-all hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:hover:border-zinc-700 cursor-grab active:cursor-grabbing"
                     >
                       <div className="flex items-center justify-between gap-1.5">
                         <div className="flex items-center gap-1.5 flex-wrap">
@@ -674,7 +674,7 @@ export const KanbanBoardBlock = React.forwardRef<
                         </div>
                       </div>
 
-                      <p className="mt-2 text-xs font-semibold leading-snug text-zinc-900 dark:text-zinc-100">
+                      <p className="mt-2 text-xs font-semibold leading-snug text-foreground">
                         {task.title}
                       </p>
 

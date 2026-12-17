@@ -19,10 +19,10 @@ const iconMap: Record<ToastVariant, React.ReactNode> = {
 }
 
 const borderMap: Record<ToastVariant, string> = {
-  success: "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900",
+  success: "border-border bg-card",
   error: "border-rose-200 bg-rose-50/40 dark:border-rose-500/30 dark:bg-rose-950/20",
   warning: "border-amber-200 bg-amber-50/40 dark:border-amber-500/30 dark:bg-amber-950/20",
-  info: "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900",
+  info: "border-border bg-card",
 }
 
 export interface ToastCardProps extends Omit<ToastItem, "id"> {
@@ -41,18 +41,18 @@ export const ToastCard: React.FC<ToastCardProps> = ({
     <div
       role="status"
       className={cn(
-        "flex w-full max-w-sm items-start gap-3 rounded-xl border p-3.5 text-zinc-900 shadow-md transition-all dark:text-zinc-100",
+        "flex w-full max-w-sm items-start gap-3 rounded-xl border p-3.5 text-foreground shadow-md transition-all ",
         borderMap[variant],
         className
       )}
     >
       <div className="mt-0.5">{iconMap[variant]}</div>
       <div className="flex-1 space-y-1">
-        <p className="text-xs font-semibold leading-none text-zinc-900 dark:text-zinc-100">
+        <p className="text-xs font-semibold leading-none text-foreground">
           {title}
         </p>
         {description && (
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          <p className="text-xs text-muted-foreground leading-relaxed">
             {description}
           </p>
         )}
@@ -61,7 +61,7 @@ export const ToastCard: React.FC<ToastCardProps> = ({
         <button
           type="button"
           onClick={onDismiss}
-          className="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+          className="rounded-md p-1 text-zinc-400 hover:bg-accent hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
         >
           <X className="h-3.5 w-3.5" />
         </button>

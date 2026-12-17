@@ -127,7 +127,7 @@ const cohortMatrix = [
 ]
 
 const funnelSteps = [
-  { step: "1. Landing Visitors", count: "142,500", pct: 100, drop: "0%", color: "bg-blue-600" },
+  { step: "1. Landing Visitors", count: "142,500", pct: 100, drop: "0%", color: "bg-primary" },
   { step: "2. Free Trial Created", count: "18,240", pct: 64, drop: "-87.2%", color: "bg-indigo-600" },
   { step: "3. Workspace Activated", count: "8,420", pct: 42, drop: "-53.8%", color: "bg-sky-600" },
   { step: "4. Paid Conversion", count: "3,120", pct: 28, drop: "-62.9%", color: "bg-emerald-600" },
@@ -233,7 +233,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
   return (
     <div
       className={cn(
-        "relative flex min-h-[580px] sm:min-h-[760px] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/40 text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100",
+        "relative flex min-h-[580px] sm:min-h-[760px] w-full overflow-hidden rounded-2xl border border-border bg-zinc-50/40 text-foreground shadow-sm dark:bg-zinc-950 ",
         className
       )}
     >
@@ -252,7 +252,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
               Complete list of enterprise and scale accounts sorted by monthly recurring revenue.
             </DialogDescription>
           </DialogHeader>
-          <div className="divide-y divide-zinc-200 dark:divide-zinc-800 max-h-96 overflow-y-auto mt-2">
+          <div className="divide-y divide-border max-h-96 overflow-y-auto mt-2">
             {[
               ...topCustomers,
               {
@@ -291,7 +291,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                     size="sm"
                   />
                   <div>
-                    <p className="font-medium text-zinc-900 dark:text-zinc-100">
+                    <p className="font-medium text-foreground">
                       {cust.name}
                     </p>
                     <p className="text-[11px] text-zinc-400">{cust.domain}</p>
@@ -299,7 +299,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 </div>
                 <div className="flex items-center gap-3">
                   <Badge variant="default">{cust.status}</Badge>
-                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span className="font-semibold text-foreground">
                     {cust.mrr}
                   </span>
                 </div>
@@ -330,7 +330,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 setActiveNav(id)
                 setMobileNavOpen(false)
               }}
-              className="h-full bg-white dark:bg-zinc-900 shadow-xl"
+              className="h-full bg-card shadow-xl"
             />
             <button
               type="button"
@@ -441,14 +441,14 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 </TabsContent>
 
                 <TabsContent value="apikeys" className="pt-4">
-                  <div className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 space-y-5 dark:border-zinc-800 dark:bg-zinc-900">
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
+                  <div className="rounded-xl border border-border bg-card p-4 sm:p-6 space-y-5 ">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-4 ">
                       <div>
-                        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                          <KeyRound className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+                          <KeyRound className="h-4 w-4 text-primary" />
                           API Keys
                         </h3>
-                        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                        <p className="mt-1 text-xs text-muted-foreground">
                           Use these keys to authenticate API requests from your backend.
                         </p>
                       </div>
@@ -482,7 +482,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                       </div>
                     )}
 
-                    <div className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+                    <div className="divide-y divide-border rounded-xl border border-border">
                       {keysList.map((k) => (
                         <div
                           key={k.id}
@@ -490,12 +490,12 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                         >
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
+                              <span className="text-xs font-medium text-foreground">
                                 {k.name}
                               </span>
                               <Badge variant="default">{k.scope}</Badge>
                             </div>
-                            <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400 break-all">
+                            <p className="font-mono text-xs text-muted-foreground break-all">
                               {revealSecret
                                 ? k.token
                                 : `${k.token.slice(0, 8)}••••••••••••••••${k.token.slice(-4)}`}
@@ -543,10 +543,10 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 subtitle="Measure user activation retention curves across monthly acquisition cohorts."
               />
 
-              <div className="rounded-xl border border-zinc-200 bg-white p-5 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+              <div className="rounded-xl border border-border bg-card p-5 space-y-4 ">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 ">
                   <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h3 className="text-sm font-semibold text-foreground">
                       30-Day Cohort Retention Matrix
                     </h3>
                     <p className="text-xs text-zinc-500">
@@ -559,7 +559,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-zinc-200 bg-zinc-50/70 text-[11px] font-semibold text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-400">
+                      <tr className="border-b border-border bg-zinc-50/70 text-[11px] font-semibold text-muted-foreground dark:bg-zinc-950/40 ">
                         <th className="py-2.5 px-3">Cohort Month</th>
                         <th className="py-2.5 px-3">Accounts</th>
                         <th className="py-2.5 px-3 text-center">Month 0</th>
@@ -569,10 +569,10 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                         <th className="py-2.5 px-3 text-center">Month 4</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                    <tbody className="divide-y divide-border">
                       {cohortMatrix.map((c) => (
                         <tr key={c.cohort} className="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/40">
-                          <td className="py-3 px-3 font-medium text-zinc-900 dark:text-zinc-100">
+                          <td className="py-3 px-3 font-medium text-foreground">
                             {c.cohort}
                           </td>
                           <td className="py-3 px-3 text-zinc-500">{c.users}</td>
@@ -592,12 +592,12 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                             </span>
                           </td>
                           <td className="py-3 px-3 text-center">
-                            <span className="rounded bg-zinc-100 px-2 py-0.5 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                            <span className="rounded bg-muted px-2 py-0.5 text-muted-foreground">
                               {c.m3}%
                             </span>
                           </td>
                           <td className="py-3 px-3 text-center">
-                            <span className="rounded bg-zinc-100 px-2 py-0.5 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                            <span className="rounded bg-muted px-2 py-0.5 text-muted-foreground">
                               {c.m4}%
                             </span>
                           </td>
@@ -618,10 +618,10 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 subtitle="Analyze drop-off and conversion rates across your user onboarding lifecycle."
               />
 
-              <div className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-4 dark:border-zinc-800">
+              <div className="rounded-xl border border-border bg-card p-4 sm:p-6 space-y-6 ">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4 ">
                   <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h3 className="text-sm font-semibold text-foreground">
                       Product Activation Funnel
                     </h3>
                     <p className="text-xs text-zinc-500">
@@ -639,13 +639,13 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                           {f.step}
                         </span>
                         <div className="flex items-center gap-3">
-                          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-semibold text-foreground">
                             {f.count}
                           </span>
                           <span className="text-zinc-400 text-[11px]">{f.drop}</span>
                         </div>
                       </div>
-                      <div className="h-3 w-full rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                      <div className="h-3 w-full rounded-full bg-muted overflow-hidden">
                         <div
                           style={{ width: `${f.pct}%` }}
                           className={cn("h-full rounded-full transition-all duration-500", f.color)}
@@ -671,16 +671,16 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
               <MultiMetricGrid />
 
               <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-                <div className="xl:col-span-2 rounded-xl border border-zinc-200 bg-white p-5 flex flex-col justify-between dark:border-zinc-800 dark:bg-zinc-900">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
+                <div className="xl:col-span-2 rounded-xl border border-border bg-card p-5 flex flex-col justify-between ">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-4 ">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                        <h3 className="text-sm font-semibold text-foreground">
                           Revenue &amp; Subscriber Growth
                         </h3>
                         <Badge variant="emerald">+14.2%</Badge>
                       </div>
-                      <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                      <p className="mt-0.5 text-xs text-muted-foreground">
                         Net settled volume across active subscriptions
                       </p>
                     </div>
@@ -723,7 +723,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                       {hoveredPoint && (
                         <div className="mb-2 self-center rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs text-zinc-700 shadow-2xs dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
                           <span className="font-semibold">{hoveredPoint.label}:</span>{" "}
-                          <span className="text-blue-600 dark:text-blue-400 font-bold">
+                          <span className="text-primary font-bold">
                             ${hoveredPoint.revenue * 1400}
                           </span>{" "}
                           (Rev) •{" "}
@@ -745,7 +745,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                               <div className="w-full flex items-end justify-center gap-1 sm:gap-1.5 h-full">
                                 <div
                                   style={{ height: `${pt.revenue}%` }}
-                                  className="w-full max-w-[18px] rounded-t-md bg-blue-600 transition-all duration-300 group-hover:bg-blue-500 group-hover:scale-y-105"
+                                  className="w-full max-w-[18px] rounded-t-md bg-primary transition-all duration-300 group-hover:bg-primary/85 group-hover:scale-y-105"
                                 />
                                 <div
                                   style={{ height: `${pt.signups}%` }}
@@ -766,7 +766,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 <div className="space-y-4">
                   <ProgressMetricCard />
 
-                  <div className="rounded-xl border border-zinc-200 bg-white p-5 space-y-4 dark:border-zinc-800 dark:bg-zinc-900">
+                  <div className="rounded-xl border border-border bg-card p-5 space-y-4 ">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                         Recent Activity
@@ -775,7 +775,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                         type="button"
                         onClick={handleRefresh}
                         title="Refresh Activity"
-                        className="p-1 rounded-md text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+                        className="p-1 rounded-md text-zinc-400 hover:text-zinc-700 hover:bg-accent dark:hover:text-zinc-200 cursor-pointer"
                       >
                         <RefreshCw
                           className={cn(
@@ -817,10 +817,10 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-zinc-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
+              <div className="rounded-xl border border-border bg-card overflow-hidden ">
+                <div className="flex items-center justify-between border-b border-border px-5 py-3.5 ">
                   <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h3 className="text-sm font-semibold text-foreground">
                       Top Accounts
                     </h3>
                     <p className="text-xs text-zinc-500">
@@ -836,7 +836,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Button>
                 </div>
-                <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <div className="divide-y divide-border">
                   {topCustomers.map((cust, i) => (
                     <div
                       key={cust.name}
@@ -850,7 +850,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                           size="sm"
                         />
                         <div>
-                          <p className="font-medium text-zinc-900 dark:text-zinc-100">
+                          <p className="font-medium text-foreground">
                             {cust.name}
                           </p>
                           <p className="text-[11px] text-zinc-400">{cust.domain}</p>
@@ -859,7 +859,7 @@ export const InteractiveDashboardShell: React.FC<InteractiveDashboardShellProps>
                       <div className="flex items-center gap-6">
                         <Badge variant="default">{cust.status}</Badge>
                         <div className="text-right">
-                          <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                          <span className="font-semibold text-foreground">
                             {cust.mrr}
                           </span>
                           <span className="ml-2 text-emerald-600 dark:text-emerald-400">

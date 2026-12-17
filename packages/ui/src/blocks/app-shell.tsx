@@ -112,21 +112,21 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
   return (
     <aside
       className={cn(
-        "flex flex-col border-r border-zinc-200 bg-zinc-50/70 text-zinc-700 transition-all duration-200 select-none shrink-0 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-200",
+        "flex flex-col border-r border-border bg-zinc-50/70 text-zinc-700 transition-all duration-200 select-none shrink-0 dark:bg-zinc-900/60 dark:text-zinc-200",
         collapsed ? "w-16" : "w-60",
         className
       )}
     >
       {/* Workspace Header */}
-      <div className="flex h-14 items-center justify-between border-b border-zinc-200 px-3.5 dark:border-zinc-800">
+      <div className="flex h-14 items-center justify-between border-b border-border px-3.5 ">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Layers className="h-4 w-4" />
           </div>
           {!collapsed && (
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <p className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <p className="truncate text-xs font-semibold text-foreground">
                   {workspaceName}
                 </p>
                 <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
@@ -178,8 +178,8 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
                 className={cn(
                   "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                   isActive
-                    ? "bg-zinc-200/75 text-zinc-900 dark:bg-zinc-800 dark:text-white"
-                    : "text-zinc-600 hover:bg-zinc-200/40 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200"
+                    ? "bg-zinc-200/75 text-foreground dark:bg-zinc-800 "
+                    : "text-muted-foreground hover:bg-zinc-200/40 hover:text-zinc-900 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-200"
                 )}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
@@ -187,7 +187,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
                     className={cn(
                       "shrink-0",
                       isActive
-                        ? "text-blue-600 dark:text-blue-400"
+                        ? "text-primary"
                         : "text-zinc-400"
                     )}
                   >
@@ -199,7 +199,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
                 {!collapsed && (
                   <span className="flex items-center gap-1.5">
                     {item.badge && (
-                      <span className="rounded bg-zinc-200/80 px-1.5 py-0.5 text-[10px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                      <span className="rounded bg-zinc-200/80 px-1.5 py-0.5 text-[10px] text-muted-foreground dark:bg-zinc-800 ">
                         {item.badge}
                       </span>
                     )}
@@ -216,7 +216,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
               </button>
 
               {!collapsed && hasChildren && isOpen && (
-                <div className="ml-4 border-l border-zinc-200 pl-2.5 space-y-0.5 dark:border-zinc-800">
+                <div className="ml-4 border-l border-border pl-2.5 space-y-0.5 ">
                   {item.children!.map((sub) => {
                     const subActive = currentId === sub.id
                     return (
@@ -228,7 +228,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
                           "flex w-full items-center rounded-md px-2.5 py-1.5 text-xs transition-colors cursor-pointer",
                           subActive
                             ? "text-blue-600 font-medium dark:text-blue-400"
-                            : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                            : "text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-200"
                         )}
                       >
                         {sub.label}
@@ -243,7 +243,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
       </div>
 
       {/* Footer User Pod */}
-      <div className="border-t border-zinc-200 p-3 dark:border-zinc-800">
+      <div className="border-t border-border p-3 ">
         <div className="flex items-center justify-between gap-2.5">
           <a
             href="https://github.com/XenchinRyu7"
@@ -254,7 +254,7 @@ export const SidebarShell: React.FC<SidebarShellProps> = ({
             <Avatar fallback="SR" tint="blue" size="sm" status="online" />
             {!collapsed && (
               <div className="min-w-0">
-                <p className="truncate text-xs font-medium text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+                <p className="truncate text-xs font-medium text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400">
                   Saeful Rohman
                 </p>
                 <p className="truncate text-[11px] text-zinc-500">
@@ -296,7 +296,7 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({
     <>
       <header
         className={cn(
-          "flex h-14 w-full items-center justify-between gap-2 border-b border-zinc-200 bg-white px-3.5 sm:px-5 dark:border-zinc-800 dark:bg-zinc-900",
+          "flex h-14 w-full items-center justify-between gap-2 border-b border-border bg-card px-3.5 sm:px-5 ",
           className
         )}
       >
@@ -333,8 +333,8 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({
                       "truncate",
                       idx < breadcrumbs.length - 1 && "hidden sm:inline",
                       isLast
-                        ? "font-medium text-zinc-900 dark:text-zinc-100"
-                        : "text-zinc-500 dark:text-zinc-400"
+                        ? "font-medium text-foreground"
+                        : "text-muted-foreground"
                     )}
                   >
                     {crumb}
@@ -359,13 +359,13 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({
           <button
             type="button"
             onClick={handleOpenSearch}
-            className="hidden sm:flex h-8 w-44 md:w-52 items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-zinc-100 cursor-pointer"
+            className="hidden sm:flex h-8 w-44 md:w-52 items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 text-xs text-zinc-500 transition-colors hover:border-border hover:text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-zinc-100 cursor-pointer"
           >
             <span className="flex items-center gap-2">
               <Search className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-400" />
               <span>Quick search...</span>
             </span>
-            <kbd className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+            <kbd className="rounded border border-zinc-200 bg-card px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:text-zinc-300">
               ⌘K
             </kbd>
           </button>
@@ -376,7 +376,7 @@ export const HeaderNavbar: React.FC<HeaderNavbarProps> = ({
             className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-500 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 cursor-pointer"
           >
             <Bell className="h-3.5 w-3.5" />
-            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-blue-600" />
+            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-primary" />
           </button>
         </div>
       </header>
@@ -410,13 +410,13 @@ export const PageHeaderBar: React.FC<PageHeaderBarProps> = ({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200 pb-5 dark:border-zinc-800",
+        "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-5 ",
         className
       )}
     >
       <div className="space-y-1">
         <div className="flex items-center gap-2.5">
-          <h2 className="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">
             {title}
           </h2>
           {badge && (
@@ -426,7 +426,7 @@ export const PageHeaderBar: React.FC<PageHeaderBarProps> = ({
           )}
         </div>
         {subtitle && (
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">{subtitle}</p>
+          <p className="text-xs text-muted-foreground">{subtitle}</p>
         )}
       </div>
       <div className="flex items-center gap-2">
@@ -471,7 +471,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   return (
     <div
       className={cn(
-        "relative flex min-h-[560px] sm:min-h-[600px] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950",
+        "relative flex min-h-[560px] sm:min-h-[600px] w-full overflow-hidden rounded-2xl border border-border bg-zinc-50 dark:bg-zinc-950",
         className
       )}
     >
@@ -491,7 +491,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <SidebarShell
               workspaceName={workspaceName}
               workspaceTier={planBadge}
-              className="h-full bg-white dark:bg-zinc-900 shadow-xl"
+              className="h-full bg-card shadow-xl"
             />
             <button
               type="button"

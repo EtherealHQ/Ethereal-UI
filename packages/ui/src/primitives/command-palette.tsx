@@ -26,7 +26,7 @@ const defaultCommandItems: CommandItem[] = [
     label: "Go to Analytics Overview",
     category: "Navigation",
     shortcut: "G A",
-    icon: <BarChart3 className="h-4 w-4 text-blue-600 dark:text-blue-400" />,
+    icon: <BarChart3 className="h-4 w-4 text-primary" />,
   },
   {
     id: "customers",
@@ -132,12 +132,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs" />
         <DialogPrimitive.Content
           onKeyDown={handleKeyDown}
-          className="fixed left-1/2 top-[10%] sm:top-[18%] z-50 w-[calc(100%-1.5rem)] sm:w-full max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-2xl focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+          className="fixed left-1/2 top-[10%] sm:top-[18%] z-50 w-[calc(100%-1.5rem)] sm:w-full max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-card text-foreground shadow-2xl focus:outline-none "
         >
           <DialogPrimitive.Title className="sr-only">
             Command Palette
           </DialogPrimitive.Title>
-          <div className="flex items-center gap-3 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+          <div className="flex items-center gap-3 border-b border-border px-4 py-3 ">
             <Search className="h-4 w-4 text-zinc-400 shrink-0" />
             <input
               type="text"
@@ -145,9 +145,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={placeholder}
-              className="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
+              className="w-full bg-transparent text-sm text-foreground placeholder:text-zinc-400 focus:outline-none "
             />
-            <kbd className="rounded border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-400">
+            <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
               ESC
             </kbd>
           </div>
@@ -179,8 +179,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                         className={cn(
                           "flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs transition-colors cursor-pointer",
                           isActive
-                            ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-white"
-                            : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800/50"
+                            ? "bg-muted text-foreground"
+                            : "text-muted-foreground hover:bg-accent/60"
                         )}
                       >
                         <span className="flex items-center gap-2.5">
@@ -188,7 +188,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                           <span className="font-medium">{item.label}</span>
                         </span>
                         {item.shortcut && (
-                          <kbd className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
+                          <kbd className="rounded border border-zinc-200 bg-card px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground dark:border-zinc-700 ">
                             {item.shortcut}
                           </kbd>
                         )}
@@ -200,7 +200,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-zinc-200 bg-zinc-50 px-4 py-2 text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/50 dark:text-zinc-400">
+          <div className="flex items-center justify-between border-t border-border bg-zinc-50 px-4 py-2 text-[11px] text-muted-foreground dark:bg-zinc-950/50 ">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
                 <CornerDownLeft className="h-3 w-3" /> Select

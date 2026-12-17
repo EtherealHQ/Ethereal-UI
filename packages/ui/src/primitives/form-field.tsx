@@ -42,7 +42,7 @@ export const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
         {children}
 
         {description && !error && (
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-normal">
+          <p className="text-[11px] text-muted-foreground leading-normal">
             {description}
           </p>
         )}

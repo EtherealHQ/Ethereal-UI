@@ -204,12 +204,12 @@ export const Breadcrumb: React.FC<{
           {item.href && !isLast ? (
             <a
               href={item.href}
-              className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
+              className="text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
             >
               {item.label}
             </a>
           ) : (
-            <span className="font-medium text-zinc-900 dark:text-zinc-100">
+            <span className="font-medium text-foreground">
               {item.label}
             </span>
           )}
@@ -225,15 +225,15 @@ export const Divider: React.FC<{ label?: string; className?: string }> = ({
   className,
 }) => {
   if (!label) {
-    return <hr className={cn("border-t border-zinc-200 dark:border-zinc-800", className)} />
+    return <hr className={cn("border-t border-border", className)} />
   }
   return (
     <div className={cn("relative flex items-center py-2", className)}>
-      <div className="grow border-t border-zinc-200 dark:border-zinc-800" />
+      <div className="grow border-t border-border" />
       <span className="mx-3 shrink text-[11px] font-medium text-zinc-400 uppercase tracking-wider">
         {label}
       </span>
-      <div className="grow border-t border-zinc-200 dark:border-zinc-800" />
+      <div className="grow border-t border-border" />
     </div>
   )
 }

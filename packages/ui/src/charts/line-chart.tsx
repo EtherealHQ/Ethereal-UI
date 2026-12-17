@@ -53,24 +53,24 @@ export const LineStatisticChart: React.FC<LineStatisticChartProps> = ({
   return (
     <div
       className={cn(
-        "w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900",
+        "w-full rounded-2xl border border-border bg-card p-5 shadow-2xs ",
         className
       )}
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <LineChartIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <LineChartIcon className="h-4 w-4 text-primary" />
             {title}
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {subtitle}
           </p>
         </div>
 
         <div className="flex items-center gap-4 text-xs">
           <span className="flex items-center gap-1.5 font-mono text-zinc-700 dark:text-zinc-200">
-            <span className="h-2 w-2 rounded-full bg-blue-600" />
+            <span className="h-2 w-2 rounded-full bg-primary" />
             P95: <strong>{current.p95}ms</strong>
           </span>
           <span className="flex items-center gap-1.5 font-mono text-zinc-700 dark:text-zinc-200">
@@ -150,7 +150,7 @@ export const LineStatisticChart: React.FC<LineStatisticChartProps> = ({
             <span
               key={d.time}
               className={cn(
-                hoverIdx === i && "font-semibold text-blue-600 dark:text-blue-400"
+                hoverIdx === i && "font-semibold text-primary"
               )}
             >
               {d.time}

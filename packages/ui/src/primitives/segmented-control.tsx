@@ -88,8 +88,8 @@ export const SegmentedControl = React.forwardRef<
                 sizeClasses[size],
                 fullWidth && "flex-1",
                 isSelected
-                  ? "bg-white text-zinc-900 font-semibold shadow-2xs dark:bg-zinc-950 dark:text-zinc-100"
-                  : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200",
+                  ? "bg-background text-foreground font-semibold shadow-2xs "
+                  : "text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-200",
                 isOptionDisabled && "opacity-40 cursor-not-allowed"
               )}
             >

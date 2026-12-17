@@ -50,12 +50,12 @@ export const StatMetricCard: React.FC<StatMetricCardProps> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white p-5 transition-colors dark:border-zinc-800 dark:bg-zinc-900",
+        "rounded-xl border border-border bg-card p-5 transition-colors ",
         className
       )}
     >
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        <span className="text-xs font-medium text-muted-foreground">
           {title}
         </span>
         <Badge
@@ -75,7 +75,7 @@ export const StatMetricCard: React.FC<StatMetricCardProps> = ({
 
       <div className="mt-3 flex items-end justify-between gap-4">
         <div>
-          <div className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <div className="text-2xl font-semibold tracking-tight text-foreground">
             {value}
           </div>
           <p className="mt-1 text-[11px] text-zinc-400 dark:text-zinc-500">
@@ -187,7 +187,7 @@ export const ProgressMetricCard: React.FC<ProgressMetricCardProps> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white p-5 space-y-4 dark:border-zinc-800 dark:bg-zinc-900",
+        "rounded-xl border border-border bg-card p-5 space-y-4 ",
         className
       )}
     >
@@ -195,8 +195,8 @@ export const ProgressMetricCard: React.FC<ProgressMetricCardProps> = ({
         <span className="text-xs font-medium text-zinc-700 dark:text-zinc-200">
           {title}
         </span>
-        <span className="text-xs text-zinc-500 dark:text-zinc-400">
-          <strong className="text-zinc-900 dark:text-white">{current}</strong> /{" "}
+        <span className="text-xs text-muted-foreground">
+          <strong className="text-foreground">{current}</strong> /{" "}
           {target}
         </span>
       </div>

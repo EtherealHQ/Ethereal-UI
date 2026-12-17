@@ -167,12 +167,12 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900",
+        "rounded-xl border border-border bg-card overflow-hidden ",
         className
       )}
     >
       {/* Table Toolbar */}
-      <div className="flex flex-col gap-3 border-b border-zinc-200 p-4 lg:flex-row lg:items-center lg:justify-between dark:border-zinc-800">
+      <div className="flex flex-col gap-3 border-b border-border p-4 lg:flex-row lg:items-center lg:justify-between ">
         <div className="flex flex-wrap items-center gap-2.5">
           <Input
             value={activeSearch}
@@ -182,7 +182,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
             className="w-full sm:w-64"
           />
 
-          <div className="flex max-w-full items-center overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100/70 p-0.5 text-xs dark:border-zinc-800 dark:bg-zinc-800/60">
+          <div className="flex max-w-full items-center overflow-x-auto rounded-lg border border-border bg-zinc-100/70 p-0.5 text-xs dark:bg-zinc-800/60">
             {(["all", "active", "trialing", "past_due"] as const).map((st) => (
               <button
                 key={st}
@@ -191,8 +191,8 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                 className={cn(
                   "shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 capitalize transition-colors cursor-pointer",
                   statusFilter === st
-                    ? "bg-white text-zinc-900 font-medium shadow-2xs dark:bg-zinc-900 dark:text-white"
-                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                    ? "bg-card text-foreground font-medium shadow-2xs "
+                    : "text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-200"
                 )}
               >
                 {st.replace("_", " ")}
@@ -236,7 +236,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                   key={row.id}
                   onClick={() => setInspectedRow(row)}
                   className={cn(
-                    "group relative flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-4 shadow-2xs transition-all hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:bg-zinc-900/90 dark:hover:border-zinc-700 cursor-pointer",
+                    "group relative flex flex-col justify-between rounded-xl border border-border bg-card p-4 shadow-2xs transition-all hover:border-zinc-300 hover:shadow-xs dark:hover:border-zinc-700 cursor-pointer",
                     isSelected && "ring-2 ring-primary/40 border-primary"
                   )}
                 >
@@ -249,7 +249,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                           size="sm"
                         />
                         <div className="min-w-0">
-                          <h4 className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                          <h4 className="truncate text-xs font-semibold text-foreground">
                             {row.customer}
                           </h4>
                           <p className="truncate text-[11px] text-zinc-500">
@@ -277,7 +277,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                       <Badge variant={badgeInfo.variant} dot className="text-[10px]">
                         {badgeInfo.label}
                       </Badge>
-                      <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                      <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                         {row.plan}
                       </span>
                     </div>
@@ -300,7 +300,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                   <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3 text-xs dark:border-zinc-800/80">
                     <div>
                       <span className="text-[10px] text-zinc-400">MRR</span>
-                      <p className="font-semibold text-zinc-900 dark:text-zinc-100">
+                      <p className="font-semibold text-foreground">
                         {row.mrrFormatted}
                       </p>
                     </div>
@@ -326,7 +326,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-zinc-200 bg-zinc-50/70 text-[11px] font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-400">
+              <tr className="border-b border-border bg-zinc-50/70 text-[11px] font-medium text-muted-foreground dark:bg-zinc-950/40 ">
                 <th className="w-10 px-4 py-3">
                   <Checkbox
                     checked={
@@ -351,7 +351,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                   <button
                     type="button"
                     onClick={() => setSortAsc(!sortAsc)}
-                    className="inline-flex items-center gap-1 text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1 text-muted-foreground hover:text-zinc-900 dark:hover:text-white cursor-pointer"
                   >
                     MRR
                     <ArrowUpDown className="h-3 w-3 text-zinc-400" />
@@ -362,7 +362,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+            <tbody className="divide-y divide-border">
               {filteredRows.length === 0 ? (
                 <tr>
                   <td
@@ -403,7 +403,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                             size="sm"
                           />
                           <div>
-                            <div className="font-medium text-zinc-900 dark:text-zinc-100">
+                            <div className="font-medium text-foreground">
                               {row.customer}
                             </div>
                             <div className="text-[11px] text-zinc-500">
@@ -413,7 +413,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                         </div>
                       </td>
                       {showPlanCol && (
-                        <td className="px-4 py-3 text-zinc-600 dark:text-zinc-300">
+                        <td className="px-4 py-3 text-muted-foreground">
                           {row.plan}
                         </td>
                       )}
@@ -422,7 +422,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                           {badgeInfo.label}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-100">
+                      <td className="px-4 py-3 font-medium text-foreground">
                         {row.mrrFormatted}
                       </td>
                       <td className="px-4 py-3 w-36">
@@ -441,7 +441,7 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
                           <DropdownMenuTrigger asChild>
                             <button
                               type="button"
-                              className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+                              className="rounded-lg p-1.5 text-zinc-400 hover:bg-accent hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
                             >
                               <MoreHorizontal className="h-4 w-4" />
                             </button>
@@ -486,15 +486,15 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
       )}
 
       {/* Pagination Footer */}
-      <div className="flex items-center justify-between border-t border-zinc-200 px-4 py-3 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+      <div className="flex items-center justify-between border-t border-border px-4 py-3 text-xs text-muted-foreground">
         <div>
-          Showing <strong className="text-zinc-900 dark:text-zinc-100">1</strong>{" "}
+          Showing <strong className="text-foreground">1</strong>{" "}
           to{" "}
-          <strong className="text-zinc-900 dark:text-zinc-100">
+          <strong className="text-foreground">
             {filteredRows.length}
           </strong>{" "}
           of{" "}
-          <strong className="text-zinc-900 dark:text-zinc-100">
+          <strong className="text-foreground">
             {rows.length}
           </strong>{" "}
           results
@@ -541,22 +541,22 @@ export const EnterpriseDataTable: React.FC<EnterpriseDataTableProps> = ({
 
               <div className="my-5 space-y-4 overflow-y-auto text-xs">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/50">
+                  <div className="rounded-xl border border-border bg-zinc-50 p-3.5 dark:bg-zinc-800/50">
                     <span className="text-zinc-500">Monthly Revenue</span>
-                    <div className="mt-1 text-lg font-semibold text-zinc-900 dark:text-white">
+                    <div className="mt-1 text-lg font-semibold text-foreground">
                       {inspectedRow.mrrFormatted}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/50">
+                  <div className="rounded-xl border border-border bg-zinc-50 p-3.5 dark:bg-zinc-800/50">
                     <span className="text-zinc-500">Seat Utilization</span>
-                    <div className="mt-1 text-lg font-semibold text-zinc-900 dark:text-white">
+                    <div className="mt-1 text-lg font-semibold text-foreground">
                       {inspectedRow.seatUsage}%
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-zinc-200 p-4 space-y-3 dark:border-zinc-800">
-                  <div className="font-medium text-zinc-900 dark:text-zinc-100">
+                <div className="rounded-xl border border-border p-4 space-y-3 ">
+                  <div className="font-medium text-foreground">
                     Quota Usage
                   </div>
                   <Progress

@@ -67,7 +67,7 @@ export const TagInput = React.forwardRef<HTMLDivElement, TagInputProps>(
         ref={ref}
         onClick={() => inputRef.current?.focus()}
         className={cn(
-          "flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs shadow-2xs transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 dark:border-zinc-800 dark:bg-zinc-900",
+          "flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs shadow-2xs transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 ",
           disabled && "cursor-not-allowed opacity-50",
           className
         )}
@@ -102,7 +102,7 @@ export const TagInput = React.forwardRef<HTMLDivElement, TagInputProps>(
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={tags.length === 0 ? placeholder : ""}
-            className="flex-1 min-w-[80px] bg-transparent text-xs text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500"
+            className="flex-1 min-w-[80px] bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
           />
         )}
       </div>

@@ -16,7 +16,7 @@ export const CloseButton = React.forwardRef<
     type="button"
     aria-label="Close"
     className={cn(
-      "inline-flex items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer",
+      "inline-flex items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-accent hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer",
       size === "sm" ? "h-6 w-6" : "h-8 w-8",
       className
     )}

@@ -90,24 +90,24 @@ export const AreaStatisticChart: React.FC<AreaStatisticChartProps> = ({
   return (
     <div
       className={cn(
-        "w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900",
+        "w-full rounded-2xl border border-border bg-card p-5 shadow-2xs ",
         className
       )}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <TrendingUp className="h-4 w-4 text-primary" />
+            <h3 className="text-sm font-semibold text-foreground">
               {title}
             </h3>
           </div>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {subtitle}
           </p>
         </div>
 
-        <div className="inline-flex items-center rounded-xl border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-800 dark:bg-zinc-950 self-start">
+        <div className="inline-flex items-center rounded-xl border border-border bg-zinc-50 p-0.5 dark:bg-zinc-950 self-start">
           {(["7d", "30d", "90d"] as const).map((r) => (
             <button
               key={r}
@@ -119,8 +119,8 @@ export const AreaStatisticChart: React.FC<AreaStatisticChartProps> = ({
               className={cn(
                 "rounded-lg px-2.5 py-1 text-[11px] font-semibold uppercase transition-all cursor-pointer",
                 range === r
-                  ? "bg-white text-zinc-900 shadow-2xs dark:bg-zinc-800 dark:text-white"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+                  ? "bg-white text-foreground shadow-2xs dark:bg-zinc-800 "
+                  : "text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-200"
               )}
             >
               {r}
@@ -132,7 +132,7 @@ export const AreaStatisticChart: React.FC<AreaStatisticChartProps> = ({
       {/* Live KPI Readout */}
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-4 border-b border-zinc-100 pb-4 dark:border-zinc-800/80">
         <div className="flex items-baseline gap-2.5">
-          <span className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+          <span className="text-2xl font-bold tracking-tight text-foreground">
             {hoverIdx !== null
               ? `$${activePoint.value.toLocaleString()}`
               : value}
@@ -146,9 +146,9 @@ export const AreaStatisticChart: React.FC<AreaStatisticChartProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-4 text-[11px] text-zinc-500 dark:text-zinc-400">
+        <div className="flex items-center gap-4 text-[11px] text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-blue-600" />
+            <span className="h-2 w-2 rounded-full bg-primary" />
             Current (${activePoint.value.toLocaleString()})
           </span>
           {activePoint.secondary !== undefined && (
@@ -253,7 +253,7 @@ export const AreaStatisticChart: React.FC<AreaStatisticChartProps> = ({
             <span
               key={item.label}
               className={cn(
-                hoverIdx === idx && "font-semibold text-blue-600 dark:text-blue-400"
+                hoverIdx === idx && "font-semibold text-primary"
               )}
             >
               {item.label}

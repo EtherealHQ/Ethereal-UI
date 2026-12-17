@@ -37,10 +37,10 @@ export const TimelineItem = React.forwardRef<
           status === "completed" &&
             "border-emerald-500/40 bg-emerald-600 text-white",
           status === "current" &&
-            "border-blue-600 bg-blue-600 text-white ring-4 ring-blue-500/15",
+            "border-primary bg-primary text-primary-foreground ring-4 ring-blue-500/15",
           status === "error" && "border-rose-500 bg-rose-600 text-white",
           status === "pending" &&
-            "border-zinc-300 bg-zinc-100 text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-500"
+            "border-border bg-muted text-zinc-400 dark:text-zinc-500"
         )}
       >
         {status === "completed" && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
@@ -52,7 +52,7 @@ export const TimelineItem = React.forwardRef<
       <div className="flex-1 min-w-0 space-y-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <p className="text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            <p className="text-xs sm:text-sm font-medium text-foreground">
               {item.title}
             </p>
             {item.badge && (
@@ -70,7 +70,7 @@ export const TimelineItem = React.forwardRef<
         </div>
 
         {item.description && (
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          <p className="text-xs text-muted-foreground leading-relaxed">
             {item.description}
           </p>
         )}
@@ -139,7 +139,7 @@ export const Timeline = React.forwardRef<HTMLDivElement, TimelineProps>(
       <div
         ref={ref}
         className={cn(
-          "w-full max-w-xl rounded-xl border border-zinc-200 bg-white p-4 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900",
+          "w-full max-w-xl rounded-xl border border-border bg-card p-4 sm:p-5 ",
           className
         )}
         {...props}

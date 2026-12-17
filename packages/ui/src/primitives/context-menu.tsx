@@ -47,7 +47,7 @@ export const ContextMenuBox: React.FC<ContextMenuBoxProps> = ({
       {coords && (
         <div
           style={{ left: coords.x, top: coords.y }}
-          className="absolute z-40 min-w-[180px] rounded-xl border border-zinc-200 bg-white p-1 text-zinc-900 shadow-xl dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+          className="absolute z-40 min-w-[180px] rounded-xl border border-border bg-card p-1 text-foreground shadow-xl "
         >
           {actions.map((act, idx) => (
             <button
@@ -61,7 +61,7 @@ export const ContextMenuBox: React.FC<ContextMenuBoxProps> = ({
                 "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer",
                 act.destructive
                   ? "text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/15"
-                  : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  : "text-zinc-700 hover:bg-accent dark:text-zinc-200 "
               )}
             >
               <span className="flex items-center gap-2">

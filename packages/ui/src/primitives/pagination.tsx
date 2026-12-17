@@ -20,7 +20,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         type="button"
         disabled={page <= 1}
         onClick={() => setPage((p) => Math.max(1, p - 1))}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:bg-accent disabled:opacity-40 cursor-pointer"
       >
         <ChevronLeft className="h-3.5 w-3.5" />
       </button>
@@ -35,8 +35,8 @@ export const Pagination: React.FC<PaginationProps> = ({
             className={cn(
               "inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-medium transition-colors cursor-pointer",
               active
-                ? "bg-blue-600 text-white"
-                : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                ? "bg-primary text-primary-foreground"
+                : "border border-border bg-card text-muted-foreground hover:bg-accent"
             )}
           >
             {num}
@@ -47,7 +47,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         type="button"
         disabled={page >= totalPages}
         onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 disabled:opacity-40 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:bg-accent disabled:opacity-40 cursor-pointer"
       >
         <ChevronRight className="h-3.5 w-3.5" />
       </button>

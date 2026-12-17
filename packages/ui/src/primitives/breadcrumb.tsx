@@ -27,12 +27,12 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, className }) => (
           {item.href && !isLast ? (
             <a
               href={item.href}
-              className="text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
+              className="text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
             >
               {item.label}
             </a>
           ) : (
-            <span className="font-medium text-zinc-900 dark:text-zinc-100">
+            <span className="font-medium text-foreground">
               {item.label}
             </span>
           )}

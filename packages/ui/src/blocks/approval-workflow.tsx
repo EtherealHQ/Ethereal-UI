@@ -47,7 +47,7 @@ export interface ApprovalCategoryOption {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component: ApprovalRequestCard                                 */
+/* Modular Sub-Component: ApprovalRequestCard */
 /* -------------------------------------------------------------------------- */
 
 export interface ApprovalRequestCardProps
@@ -66,7 +66,7 @@ export const ApprovalRequestCard = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "bg-white dark:bg-zinc-900 p-4 transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40",
+        "bg-card p-4 transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40",
         className
       )}
       {...props}
@@ -94,11 +94,11 @@ export const ApprovalRequestCard = React.forwardRef<
             </span>
           </div>
 
-          <h4 className="text-sm font-medium text-zinc-900 dark:text-zinc-100 leading-snug">
+          <h4 className="text-sm font-medium text-foreground leading-snug">
             {item.title}
           </h4>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             <Avatar
               src={item.requesterAvatar}
               fallback={item.requesterName.slice(0, 2).toUpperCase()}
@@ -112,7 +112,7 @@ export const ApprovalRequestCard = React.forwardRef<
           </div>
 
           {item.notes && (
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 pt-0.5">
+            <p className="text-xs text-muted-foreground pt-0.5">
               {item.notes}
             </p>
           )}
@@ -121,10 +121,10 @@ export const ApprovalRequestCard = React.forwardRef<
         {/* Right Column: Value + Actions */}
         <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-zinc-200/70 dark:border-zinc-800 shrink-0">
           <div className="text-left sm:text-left lg:text-right">
-            <div className="text-sm font-semibold font-mono text-zinc-900 dark:text-zinc-100">
+            <div className="text-sm font-semibold font-mono text-foreground">
               {item.amountOrDuration}
             </div>
-            <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <div className="text-[11px] text-muted-foreground">
               Quorum: {item.approversSigned}/{item.approversRequired} signed
             </div>
           </div>
@@ -167,7 +167,7 @@ export const ApprovalRequestCard = React.forwardRef<
 ApprovalRequestCard.displayName = "ApprovalRequestCard";
 
 /* -------------------------------------------------------------------------- */
-/* Composed Block: ApprovalWorkflowBlock                                      */
+/* Composed Block: ApprovalWorkflowBlock */
 /* -------------------------------------------------------------------------- */
 
 export interface ApprovalWorkflowBlockProps
@@ -364,7 +364,7 @@ export function ApprovalWorkflowBlock({
   return (
     <div
       className={cn(
-        "w-full rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-5",
+        "w-full rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-6 shadow-xs dark:border-zinc-800 space-y-5",
         className
       )}
       {...props}
@@ -373,8 +373,8 @@ export function ApprovalWorkflowBlock({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-zinc-200/80 dark:border-zinc-800">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-            <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
               {title}
             </h3>
             <Badge variant="blue" className="font-mono text-[10px]">
@@ -382,7 +382,7 @@ export function ApprovalWorkflowBlock({
             </Badge>
           </div>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {subtitle}
             </p>
           )}
@@ -528,7 +528,7 @@ export function ApprovalWorkflowBlock({
       )}
 
       {/* Composed Request List */}
-      <div className="mt-4 divide-y divide-zinc-200 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+      <div className="mt-4 divide-y divide-border rounded-xl border border-border overflow-hidden">
         {filteredRequests.map((item) => (
           <ApprovalRequestCard
             key={item.id}
