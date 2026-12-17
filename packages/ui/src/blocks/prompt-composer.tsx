@@ -301,7 +301,7 @@ export const PromptComposerBlock = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "w-full max-w-xl rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-950",
+          "w-full max-w-xl rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-5 shadow-xs dark:border-zinc-800 ",
           className
         )}
         {...props}
@@ -317,7 +317,7 @@ export const PromptComposerBlock = React.forwardRef<
         {/* Top Workspace, Model Dropdown & Multi-Type Attachment Menu */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
           <div className="flex items-center gap-1.5 text-xs text-zinc-400">
-            <FolderKanban className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <FolderKanban className="h-3.5 w-3.5 text-primary" />
             <span className="font-mono">{branchName}</span>
             <span>/</span>
             <span className="font-semibold text-zinc-800 dark:text-zinc-200">
@@ -333,7 +333,7 @@ export const PromptComposerBlock = React.forwardRef<
                 className="h-7 w-auto min-w-[140px] sm:min-w-[168px] rounded-lg px-2.5 py-1 text-[11px] font-medium"
               >
                 <div className="flex items-center gap-1.5 truncate">
-                  <Cpu className="h-3 w-3 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <Cpu className="h-3 w-3 text-primary shrink-0" />
                   <SelectValue placeholder="Select model" />
                 </div>
               </SelectTrigger>
@@ -367,7 +367,7 @@ export const PromptComposerBlock = React.forwardRef<
                   }
                   shortcut="PNG/JPG"
                 >
-                  <ImageIcon className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                  <ImageIcon className="h-3.5 w-3.5 text-primary" />
                   <span>Upload Image</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
@@ -433,7 +433,7 @@ export const PromptComposerBlock = React.forwardRef<
               >
                 <div className="flex items-center justify-between">
                   {file.type === "image" && (
-                    <ImageIcon className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                    <ImageIcon className="h-3.5 w-3.5 text-primary" />
                   )}
                   {file.type === "video" && (
                     <Video className="h-3.5 w-3.5 text-violet-500" />
@@ -507,7 +507,7 @@ export const PromptComposerBlock = React.forwardRef<
         {/* Main Prompt Input Box */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-3 transition-colors focus-within:border-blue-500/60 focus-within:bg-white dark:border-zinc-800 dark:bg-zinc-900/70 dark:focus-within:border-blue-500/50 dark:focus-within:bg-zinc-900"
+          className="rounded-2xl border border-zinc-200/90 bg-zinc-50/70 p-3 transition-colors focus-within:border-blue-500/60 focus-within:bg-card dark:border-zinc-800 dark:focus-within:border-blue-500/50 dark:focus-within:bg-zinc-900"
         >
           <textarea
             rows={variant === "compact" ? 2 : 3}
@@ -519,7 +519,7 @@ export const PromptComposerBlock = React.forwardRef<
               }
             }}
             placeholder={`Ask ${activeModelObj.name} to generate a block, analyze video/images, or audit code...`}
-            className="w-full resize-none bg-transparent text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
+            className="w-full resize-none bg-transparent text-xs sm:text-sm text-foreground placeholder:text-zinc-400 focus:outline-none "
           />
 
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/70 pt-2.5 dark:border-zinc-800">
@@ -531,7 +531,7 @@ export const PromptComposerBlock = React.forwardRef<
                 onClick={() => setAutoSyncTokens(!autoSyncTokens)}
               >
                 {autoSyncTokens ? (
-                  <Check className="h-3 w-3 text-blue-600 dark:text-blue-400" />
+                  <Check className="h-3 w-3 text-primary" />
                 ) : (
                   <Plus className="h-3 w-3" />
                 )}

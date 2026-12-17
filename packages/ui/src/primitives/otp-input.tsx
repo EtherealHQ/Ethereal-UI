@@ -60,7 +60,7 @@ export const OtpInput = React.forwardRef<HTMLDivElement, OtpInputProps>(
       <div
         ref={ref}
         className={cn(
-          "w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-4 space-y-3.5 dark:border-zinc-800 dark:bg-zinc-900",
+          "w-full max-w-md rounded-2xl border border-border bg-card p-4 space-y-3.5 ",
           className
         )}
         {...props}
@@ -92,7 +92,7 @@ export const OtpInput = React.forwardRef<HTMLDivElement, OtpInputProps>(
               onChange={(e) => handleDigitChange(idx, e.target.value)}
               onKeyDown={(e) => handleKeyDown(idx, e)}
               aria-label={`Digit ${idx + 1}`}
-              className="h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 text-center font-mono text-base font-bold text-zinc-900 transition-colors focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:bg-zinc-900"
+              className="h-11 w-full rounded-xl border border-border bg-zinc-50 text-center font-mono text-base font-bold text-foreground transition-colors focus:border-blue-500 focus:bg-background focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:focus:bg-zinc-900"
             />
           ))}
         </div>

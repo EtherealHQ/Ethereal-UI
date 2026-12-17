@@ -74,7 +74,7 @@ export const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
       <div
         ref={ref}
         className={cn(
-          "w-full max-w-2xl rounded-xl border border-zinc-200 bg-white p-4 sm:p-5 space-y-4 dark:border-zinc-800 dark:bg-zinc-900",
+          "w-full max-w-2xl rounded-xl border border-border bg-card p-4 sm:p-5 space-y-4 ",
           className
         )}
         {...props}
@@ -93,7 +93,7 @@ export const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
                   "flex items-start gap-2.5 rounded-xl border p-2.5 text-left transition-colors cursor-pointer",
                   isCurrent
                     ? "border-blue-500/60 bg-blue-50/40 dark:border-blue-500/50 dark:bg-blue-500/10"
-                    : "border-zinc-200 bg-white hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800/50"
+                    : "border-border bg-card hover:bg-accent/60"
                 )}
               >
                 <span
@@ -102,17 +102,17 @@ export const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
                     isCompleted
                       ? "bg-emerald-600 text-white"
                       : isCurrent
-                        ? "bg-blue-600 text-white"
-                        : "border border-zinc-300 text-zinc-400 dark:border-zinc-700"
+                        ? "bg-primary text-primary-foreground"
+                        : "border border-border text-zinc-400 "
                   )}
                 >
                   {isCompleted ? <Check className="h-3.5 w-3.5 stroke-[2.5]" /> : idx + 1}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-medium text-zinc-900 dark:text-zinc-100">
+                  <p className="truncate text-xs font-medium text-foreground">
                     {step.title}
                   </p>
-                  <p className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
+                  <p className="truncate text-[10px] text-muted-foreground">
                     {step.subtitle}
                   </p>
                 </div>
@@ -122,17 +122,17 @@ export const Stepper = React.forwardRef<HTMLDivElement, StepperProps>(
         </div>
 
         {/* Active Step Content Box */}
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50/50 p-3.5 sm:p-4 dark:border-zinc-800 dark:bg-zinc-950/50 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="rounded-xl border border-border bg-zinc-50/50 p-3.5 sm:p-4 dark:bg-zinc-950/50 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="blue" className="font-mono text-[10px]">
                 Step {activeIdx + 1} of {steps.length}
               </Badge>
-              <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="text-xs font-semibold text-foreground">
                 {activeStepObj.title}
               </span>
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               {activeStepObj.summary || activeStepObj.subtitle}
             </p>
           </div>

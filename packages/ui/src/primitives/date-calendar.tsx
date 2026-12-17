@@ -186,7 +186,7 @@ export const Calendar: React.FC<CalendarProps> = ({
   return (
     <div
       className={cn(
-        "w-72 select-none rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-2xs dark:border-zinc-800 dark:bg-zinc-950",
+        "w-72 select-none rounded-2xl border border-zinc-200/90 bg-background p-4 shadow-2xs dark:border-zinc-800 ",
         className
       )}
     >
@@ -197,14 +197,14 @@ export const Calendar: React.FC<CalendarProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode("months")}
-                className="rounded-lg px-2 py-1 text-xs font-semibold text-zinc-900 transition-colors hover:bg-zinc-100 dark:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                className="rounded-lg px-2 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-accent cursor-pointer"
               >
                 {MONTH_NAMES[viewMonth]}
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("years")}
-                className="rounded-lg px-2 py-1 text-xs font-semibold text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 cursor-pointer"
+                className="rounded-lg px-2 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
               >
                 {viewYear}
               </button>
@@ -215,14 +215,14 @@ export const Calendar: React.FC<CalendarProps> = ({
             <button
               type="button"
               onClick={() => setViewMode("years")}
-              className="rounded-lg px-2 py-1 text-xs font-semibold text-zinc-900 transition-colors hover:bg-zinc-100 dark:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+              className="rounded-lg px-2 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-accent cursor-pointer"
             >
               {viewYear}
             </button>
           )}
 
           {viewMode === "years" && (
-            <span className="px-2 py-1 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+            <span className="px-2 py-1 text-xs font-semibold text-foreground">
               {years[0]} – {years[years.length - 1]}
             </span>
           )}
@@ -233,7 +233,7 @@ export const Calendar: React.FC<CalendarProps> = ({
             type="button"
             onClick={handleQuickToday}
             title="Jump to today"
-            className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+            className="rounded-md p-1.5 text-zinc-400 hover:bg-accent hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -241,7 +241,7 @@ export const Calendar: React.FC<CalendarProps> = ({
             type="button"
             onClick={handlePrev}
             aria-label="Previous"
-            className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+            className="rounded-md p-1.5 text-zinc-400 hover:bg-accent hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
           >
             {viewMode === "years" ? (
               <ChevronsLeft className="h-4 w-4" />
@@ -253,7 +253,7 @@ export const Calendar: React.FC<CalendarProps> = ({
             type="button"
             onClick={handleNext}
             aria-label="Next"
-            className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+            className="rounded-md p-1.5 text-zinc-400 hover:bg-accent hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
           >
             {viewMode === "years" ? (
               <ChevronsRight className="h-4 w-4" />
@@ -328,7 +328,7 @@ export const Calendar: React.FC<CalendarProps> = ({
                   "flex h-9 items-center justify-center rounded-xl text-xs font-medium transition-colors cursor-pointer",
                   isCurrent
                     ? "bg-primary text-primary-foreground font-semibold shadow-2xs"
-                    : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800",
+                    : "text-zinc-700 hover:bg-accent dark:text-zinc-300 ",
                   isThisMonth && !isCurrent && "border border-primary/40 font-semibold text-primary"
                 )}
               >
@@ -358,7 +358,7 @@ export const Calendar: React.FC<CalendarProps> = ({
                   "flex h-9 items-center justify-center rounded-xl text-xs font-medium transition-colors cursor-pointer",
                   isCurrent
                     ? "bg-primary text-primary-foreground font-semibold shadow-2xs"
-                    : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800",
+                    : "text-zinc-700 hover:bg-accent dark:text-zinc-300 ",
                   isThisYear && !isCurrent && "border border-primary/40 font-semibold text-primary"
                 )}
               >

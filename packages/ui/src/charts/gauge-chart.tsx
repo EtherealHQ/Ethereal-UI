@@ -42,17 +42,17 @@ export const GaugeStatisticChart: React.FC<GaugeStatisticChartProps> = ({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 select-none",
+        "rounded-2xl border border-border bg-card p-5 shadow-xs select-none",
         className
       )}
     >
       <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/80">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Gauge className="h-4 w-4 text-amber-500" />
             {title}
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {subtitle}
           </p>
         </div>
@@ -138,11 +138,11 @@ export const GaugeStatisticChart: React.FC<GaugeStatisticChartProps> = ({
 
         {/* Center Big Number */}
         <div className="-mt-2 text-center">
-          <div className="font-mono text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <div className="font-mono text-3xl font-extrabold tracking-tight text-foreground">
             {clampedVal}
             <span className="text-base font-normal text-zinc-400">{unit}</span>
           </div>
-          <div className="text-[11px] text-zinc-500 dark:text-zinc-400">Current Workload Index</div>
+          <div className="text-[11px] text-muted-foreground">Current Workload Index</div>
         </div>
       </div>
     </div>

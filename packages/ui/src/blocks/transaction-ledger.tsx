@@ -50,7 +50,7 @@ export interface LedgerTransactionItem {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 1: TreasuryVaultCard                                 */
+/* Modular Sub-Component 1: TreasuryVaultCard */
 /* -------------------------------------------------------------------------- */
 
 export interface TreasuryVaultCardProps
@@ -81,17 +81,17 @@ export const TreasuryVaultCard = React.forwardRef<
           {account.ibanOrAccount}
         </span>
       </div>
-      <div className="mt-2.5 text-base sm:text-lg font-semibold font-mono text-zinc-900 dark:text-zinc-100 truncate">
+      <div className="mt-2.5 text-base sm:text-lg font-semibold font-mono text-foreground truncate">
         {account.balance}
       </div>
-      <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+      <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
         <span className="truncate">{account.name}</span>
         <span
           className={cn(
             "font-mono font-medium shrink-0",
             isPositive
               ? "text-emerald-600 dark:text-emerald-400"
-              : "text-zinc-500 dark:text-zinc-400"
+              : "text-muted-foreground"
           )}
         >
           {account.change24h}
@@ -103,7 +103,7 @@ export const TreasuryVaultCard = React.forwardRef<
 TreasuryVaultCard.displayName = "TreasuryVaultCard";
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 2: TransactionLedgerTable                            */
+/* Modular Sub-Component 2: TransactionLedgerTable */
 /* -------------------------------------------------------------------------- */
 
 export interface TransactionLedgerTableProps
@@ -147,11 +147,11 @@ export const TransactionLedgerTable = React.forwardRef<
       {...props}
     >
       {/* Mobile Stacked Card View (< sm) */}
-      <div className="divide-y divide-zinc-200 dark:divide-zinc-800 sm:hidden">
+      <div className="divide-y divide-border sm:hidden">
         {transactions.map((tx) => (
           <div
             key={tx.id}
-            className="p-3.5 space-y-2 bg-white dark:bg-zinc-950"
+            className="p-3.5 space-y-2 bg-background"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
@@ -160,7 +160,7 @@ export const TransactionLedgerTable = React.forwardRef<
                     "flex h-6 w-6 shrink-0 items-center justify-center rounded-md border",
                     tx.direction === "inbound"
                       ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                      : "border-blue-500/20 bg-blue-500/10 text-blue-600 dark:text-blue-400"
+                      : "border-blue-500/20 bg-blue-500/10 text-primary"
                   )}
                 >
                   {tx.direction === "inbound" ? (
@@ -169,7 +169,7 @@ export const TransactionLedgerTable = React.forwardRef<
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   )}
                 </span>
-                <span className="font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                <span className="font-mono text-xs font-medium text-foreground truncate">
                   {tx.reference}
                 </span>
               </div>
@@ -178,7 +178,7 @@ export const TransactionLedgerTable = React.forwardRef<
                   "font-mono text-xs font-semibold shrink-0",
                   tx.direction === "inbound"
                     ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-zinc-900 dark:text-zinc-100"
+                    : "text-foreground"
                 )}
               >
                 {tx.amount}
@@ -203,7 +203,7 @@ export const TransactionLedgerTable = React.forwardRef<
       <div className="hidden sm:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+            <tr className="border-b border-border bg-zinc-50/70 dark:bg-zinc-900/50 text-[11px] font-medium text-muted-foreground">
               <th className="py-2.5 px-3.5">Reference</th>
               <th className="py-2.5 px-3.5">Counterparty</th>
               <th className="py-2.5 px-3.5">Category</th>
@@ -211,7 +211,7 @@ export const TransactionLedgerTable = React.forwardRef<
               <th className="py-2.5 px-3.5 text-right">Amount</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 text-xs">
+          <tbody className="divide-y divide-border text-xs">
             {transactions.map((tx) => (
               <tr
                 key={tx.id}
@@ -224,7 +224,7 @@ export const TransactionLedgerTable = React.forwardRef<
                         "flex h-6 w-6 items-center justify-center rounded-md border",
                         tx.direction === "inbound"
                           ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                          : "border-blue-500/20 bg-blue-500/10 text-blue-600 dark:text-blue-400"
+                          : "border-blue-500/20 bg-blue-500/10 text-primary"
                       )}
                     >
                       {tx.direction === "inbound" ? (
@@ -234,7 +234,7 @@ export const TransactionLedgerTable = React.forwardRef<
                       )}
                     </span>
                     <div>
-                      <div className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                      <div className="font-mono font-medium text-foreground">
                         {tx.reference}
                       </div>
                       <div className="text-[10px] text-zinc-400 dark:text-zinc-500">
@@ -246,7 +246,7 @@ export const TransactionLedgerTable = React.forwardRef<
                 <td className="py-3 px-3.5 font-medium text-zinc-800 dark:text-zinc-200">
                   {tx.counterparty}
                 </td>
-                <td className="py-3 px-3.5 text-zinc-500 dark:text-zinc-400">
+                <td className="py-3 px-3.5 text-muted-foreground">
                   {tx.category}
                 </td>
                 <td className="py-3 px-3.5 whitespace-nowrap">
@@ -257,7 +257,7 @@ export const TransactionLedgerTable = React.forwardRef<
                     "py-3 px-3.5 text-right font-mono font-semibold whitespace-nowrap",
                     tx.direction === "inbound"
                       ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-zinc-900 dark:text-zinc-100"
+                      : "text-foreground"
                   )}
                 >
                   {tx.amount}
@@ -273,7 +273,7 @@ export const TransactionLedgerTable = React.forwardRef<
 TransactionLedgerTable.displayName = "TransactionLedgerTable";
 
 /* -------------------------------------------------------------------------- */
-/* Composed Block: TransactionLedgerBlock                                     */
+/* Composed Block: TransactionLedgerBlock */
 /* -------------------------------------------------------------------------- */
 
 export interface TransactionLedgerBlockProps
@@ -442,7 +442,7 @@ export function TransactionLedgerBlock({
   return (
     <div
       className={cn(
-        "w-full rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-5",
+        "w-full rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-6 shadow-xs dark:border-zinc-800 space-y-5",
         className
       )}
       {...props}
@@ -451,8 +451,8 @@ export function TransactionLedgerBlock({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-zinc-200/80 dark:border-zinc-800">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Landmark className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-            <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <Landmark className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
               {title}
             </h3>
             <Badge variant="emerald" dot>
@@ -460,7 +460,7 @@ export function TransactionLedgerBlock({
             </Badge>
           </div>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {subtitle}
             </p>
           )}

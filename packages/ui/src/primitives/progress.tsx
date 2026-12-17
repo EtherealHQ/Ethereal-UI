@@ -45,7 +45,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
               </span>
             )}
             {showValue && (
-              <span className="font-mono text-zinc-500 dark:text-zinc-400">
+              <span className="font-mono text-muted-foreground">
                 {Math.round(percentage)}%
               </span>
             )}

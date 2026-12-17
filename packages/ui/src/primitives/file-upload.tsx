@@ -64,7 +64,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
             : "border-zinc-300 bg-zinc-50/50 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
         )}
       >
-        <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+        <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <UploadCloud className="h-4 w-4" />
         </div>
         <p className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
@@ -80,11 +80,11 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
           {files.map((file, idx) => (
             <div
               key={`${file.name}-${idx}`}
-              className="rounded-xl border border-zinc-200 bg-white p-3 space-y-2 dark:border-zinc-800 dark:bg-zinc-900"
+              className="rounded-xl border border-border bg-card p-3 space-y-2 "
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <FileText className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <FileText className="h-4 w-4 text-primary shrink-0" />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-medium text-zinc-800 dark:text-zinc-200">
                       {file.name}
@@ -101,7 +101,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                     onClick={() =>
                       setFiles((prev) => prev.filter((_, i) => i !== idx))
                     }
-                    className="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-rose-500 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="rounded-md p-1 text-zinc-400 hover:bg-accent hover:text-rose-500 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

@@ -37,7 +37,7 @@ export interface ChatTurnMessage {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 1: ToolCallExecutionCard                             */
+/* Modular Sub-Component 1: ToolCallExecutionCard */
 /* -------------------------------------------------------------------------- */
 
 export interface ToolCallExecutionCardProps
@@ -72,7 +72,7 @@ export const ToolCallExecutionCard = React.forwardRef<
           ) : (
             <ChevronRight className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
           )}
-          <Terminal className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+          <Terminal className="h-3.5 w-3.5 text-primary shrink-0" />
           <span className="font-mono text-[11px] font-medium text-zinc-800 dark:text-zinc-200 truncate">
             {toolCall.toolName}
           </span>
@@ -95,9 +95,9 @@ export const ToolCallExecutionCard = React.forwardRef<
       </button>
 
       {expanded && (
-        <div className="px-3 py-2.5 border-t border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 font-mono text-[11px] space-y-1.5 overflow-x-auto">
-          <div className="text-zinc-600 dark:text-zinc-400 break-all sm:break-normal">
-            <span className="text-blue-600 dark:text-blue-400 font-semibold select-none">
+        <div className="px-3 py-2.5 border-t border-zinc-200/80 dark:border-zinc-800 bg-background font-mono text-[11px] space-y-1.5 overflow-x-auto">
+          <div className="text-muted-foreground break-all sm:break-normal">
+            <span className="text-primary font-semibold select-none">
               input:{" "}
             </span>
             {toolCall.inputSummary}
@@ -116,7 +116,7 @@ export const ToolCallExecutionCard = React.forwardRef<
 ToolCallExecutionCard.displayName = "ToolCallExecutionCard";
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 2: CodeArtifactCard                                  */
+/* Modular Sub-Component 2: CodeArtifactCard */
 /* -------------------------------------------------------------------------- */
 
 export interface CodeArtifactCardProps
@@ -178,7 +178,7 @@ export const CodeArtifactCard = React.forwardRef<
 CodeArtifactCard.displayName = "CodeArtifactCard";
 
 /* -------------------------------------------------------------------------- */
-/* Modular Sub-Component 3: ChatMessageBubble                                 */
+/* Modular Sub-Component 3: ChatMessageBubble */
 /* -------------------------------------------------------------------------- */
 
 export interface ChatMessageBubbleProps
@@ -198,7 +198,7 @@ export const ChatMessageBubble = React.forwardRef<
         "rounded-2xl border p-3.5 sm:p-4 transition-colors",
         message.role === "user"
           ? "border-zinc-200/80 bg-zinc-50/60 dark:border-zinc-800/80 dark:bg-zinc-900/40"
-          : "border-zinc-200/90 bg-white shadow-2xs dark:border-zinc-800 dark:bg-zinc-950",
+          : "border-zinc-200/90 bg-background shadow-2xs dark:border-zinc-800 ",
         className
       )}
       {...props}
@@ -214,7 +214,7 @@ export const ChatMessageBubble = React.forwardRef<
             size="xs"
             tint={message.role === "assistant" ? "blue" : "neutral"}
           />
-          <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+          <span className="text-xs font-semibold text-foreground truncate">
             {message.author}
           </span>
           {message.modelBadge && (
@@ -258,7 +258,7 @@ export const ChatMessageBubble = React.forwardRef<
 ChatMessageBubble.displayName = "ChatMessageBubble";
 
 /* -------------------------------------------------------------------------- */
-/* Composed Block: AiChatThreadBlock                                          */
+/* Composed Block: AiChatThreadBlock */
 /* -------------------------------------------------------------------------- */
 
 export interface AiChatThreadBlockProps
@@ -380,7 +380,7 @@ export function AiChatThreadBlock({
   return (
     <div
       className={cn(
-        "w-full rounded-3xl border border-zinc-200/90 bg-white p-4 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-950 space-y-5",
+        "w-full rounded-3xl border border-zinc-200/90 bg-background p-4 sm:p-6 shadow-xs dark:border-zinc-800 space-y-5",
         className
       )}
       {...props}
@@ -389,8 +389,8 @@ export function AiChatThreadBlock({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-zinc-200/80 dark:border-zinc-800">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Cpu className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-            <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            <Cpu className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground">
               {title}
             </h3>
             {statusLabel && (
@@ -400,7 +400,7 @@ export function AiChatThreadBlock({
             )}
           </div>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {subtitle}
             </p>
           )}

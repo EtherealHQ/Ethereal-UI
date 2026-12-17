@@ -13,7 +13,7 @@ const spinnerVariants = cva("animate-spin", {
       xl: "h-10 w-10",
     },
     variant: {
-      default: "text-zinc-600 dark:text-zinc-300",
+      default: "text-muted-foreground",
       primary: "text-primary",
       muted: "text-zinc-400 dark:text-zinc-600",
       white: "text-white",

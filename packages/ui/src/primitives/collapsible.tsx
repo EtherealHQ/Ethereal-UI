@@ -109,7 +109,7 @@ export const CollapsibleContent = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "overflow-hidden text-xs text-zinc-600 dark:text-zinc-400 animate-in fade-in-0 duration-200",
+        "overflow-hidden text-xs text-muted-foreground animate-in fade-in-0 duration-200",
         className
       )}
       {...props}

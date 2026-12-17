@@ -52,7 +52,7 @@ export const HoverCard: React.FC<HoverCardProps> = ({
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           className={cn(
-            "z-50 w-68 rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-xl outline-none animate-in fade-in-0 zoom-in-95 dark:border-zinc-800 dark:bg-zinc-950",
+            "z-50 w-68 rounded-2xl border border-zinc-200/90 bg-background p-4 shadow-xl outline-none animate-in fade-in-0 zoom-in-95 dark:border-zinc-800 ",
             contentClassName
           )}
         >

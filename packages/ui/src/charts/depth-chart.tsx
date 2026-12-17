@@ -89,17 +89,17 @@ export const DepthStatisticChart: React.FC<DepthStatisticChartProps> = ({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 select-none",
+        "rounded-2xl border border-border bg-card p-5 shadow-xs select-none",
         className
       )}
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-zinc-100 pb-4 dark:border-zinc-800/80">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Layers className="h-4 w-4 text-emerald-500" />
             {title}
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {subtitle}
           </p>
         </div>
@@ -107,11 +107,11 @@ export const DepthStatisticChart: React.FC<DepthStatisticChartProps> = ({
         <div className="flex items-center gap-4 text-right">
           <div>
             <div className="text-[10px] uppercase font-semibold text-zinc-400">Mid Price</div>
-            <div className="font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">{midPrice}</div>
+            <div className="font-mono text-sm font-bold text-foreground">{midPrice}</div>
           </div>
           <div>
             <div className="text-[10px] uppercase font-semibold text-zinc-400">Spread</div>
-            <div className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400">{spread}</div>
+            <div className="font-mono text-xs font-semibold text-primary">{spread}</div>
           </div>
         </div>
       </div>

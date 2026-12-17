@@ -35,23 +35,23 @@ export const BarStatisticChart: React.FC<BarStatisticChartProps> = ({
   return (
     <div
       className={cn(
-        "w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900",
+        "w-full rounded-2xl border border-border bg-card p-5 shadow-2xs ",
         className
       )}
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Activity className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <Activity className="h-4 w-4 text-primary shrink-0" />
             {title}
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {subtitle}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-500">
           <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-blue-600" />
+            <span className="h-2.5 w-2.5 rounded-xs bg-primary" />
             Enterprise
           </span>
           <span className="flex items-center gap-1.5">
@@ -79,7 +79,7 @@ export const BarStatisticChart: React.FC<BarStatisticChartProps> = ({
               <div className="w-full flex items-end justify-center gap-1.5 h-full">
                 <div
                   style={{ height: `${d.value}%` }}
-                  className="w-full max-w-[18px] rounded-t-md bg-blue-600 transition-all duration-300 group-hover:bg-blue-500"
+                  className="w-full max-w-[18px] rounded-t-md bg-primary transition-all duration-300 group-hover:bg-primary/85"
                 />
                 {d.secondary !== undefined && (
                   <div
@@ -88,7 +88,7 @@ export const BarStatisticChart: React.FC<BarStatisticChartProps> = ({
                   />
                 )}
               </div>
-              <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+              <span className="text-[11px] font-mono text-muted-foreground">
                 {d.label}
               </span>
             </div>

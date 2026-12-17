@@ -10,7 +10,7 @@ export interface DonutSegment {
 }
 
 const DEFAULT_DONUT_SEGMENTS: DonutSegment[] = [
-  { label: "Enterprise Cloud", value: 48, color: "var(--primary)", dotClass: "bg-blue-600" },
+  { label: "Enterprise Cloud", value: 48, color: "var(--primary)", dotClass: "bg-primary" },
   { label: "Growth Team", value: 32, color: "var(--chart-2, #8b5cf6)", dotClass: "bg-violet-500" },
   { label: "Self-Serve Pro", value: 20, color: "var(--chart-3, #10b981)", dotClass: "bg-emerald-500" },
 ]
@@ -35,13 +35,13 @@ export const DonutStatisticChart: React.FC<{
   return (
     <div
       className={cn(
-        "w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900",
+        "w-full rounded-2xl border border-border bg-card p-5 shadow-2xs ",
         className
       )}
     >
       <div className="flex items-center gap-2">
-        <PieChartIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <PieChartIcon className="h-4 w-4 text-primary" />
+        <h3 className="text-sm font-semibold text-foreground">
           {title}
         </h3>
       </div>
@@ -82,7 +82,7 @@ export const DonutStatisticChart: React.FC<{
             })}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-            <span className="text-xl font-bold text-zinc-900 dark:text-white">
+            <span className="text-xl font-bold text-foreground">
               {current ? `${current.value}%` : "100%"}
             </span>
             <span className="text-[10px] text-zinc-400">
@@ -108,7 +108,7 @@ export const DonutStatisticChart: React.FC<{
                 <span className={cn("h-2.5 w-2.5 rounded-full", seg.dotClass)} />
                 {seg.label}
               </span>
-              <span className="font-mono font-semibold text-zinc-900 dark:text-white">
+              <span className="font-mono font-semibold text-foreground">
                 {seg.value}%
               </span>
             </div>

@@ -20,7 +20,7 @@ function CardSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white p-5 space-y-4 dark:border-zinc-800 dark:bg-zinc-900",
+        "rounded-xl border border-border bg-card p-5 space-y-4 ",
         className
       )}
     >
@@ -39,7 +39,7 @@ function CardSkeleton({ className }: { className?: string }) {
 
 function TableRowSkeleton({ rows = 4 }: { rows?: number }) {
   return (
-    <div className="w-full rounded-xl border border-zinc-200 bg-white divide-y divide-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:divide-zinc-800">
+    <div className="w-full rounded-xl border border-border bg-card divide-y divide-border">
       {Array.from({ length: rows }).map((_, idx) => (
         <div key={idx} className="flex items-center justify-between px-4 py-3 gap-4">
           <div className="flex items-center gap-3">

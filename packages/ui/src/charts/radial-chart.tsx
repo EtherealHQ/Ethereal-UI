@@ -14,14 +14,14 @@ export const RadialStatisticChart: React.FC<{
   return (
     <div
       className={cn(
-        "w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900",
+        "w-full rounded-2xl border border-border bg-card p-5 shadow-2xs ",
         className
       )}
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Gauge className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <Gauge className="h-4 w-4 text-primary" />
+          <h3 className="text-sm font-semibold text-foreground">
             {title}
           </h3>
         </div>
@@ -76,7 +76,7 @@ export const RadialStatisticChart: React.FC<{
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-2xl font-bold text-zinc-900 dark:text-white">
+            <span className="text-2xl font-bold text-foreground">
               {score}
             </span>
             <span className="text-[10px] text-zinc-400">/ 100</span>
@@ -87,23 +87,23 @@ export const RadialStatisticChart: React.FC<{
           <div className="space-y-1">
             <div className="flex justify-between">
               <span className="text-zinc-500">Global Uptime SLA</span>
-              <span className="font-mono font-semibold text-zinc-900 dark:text-white">
+              <span className="font-mono font-semibold text-foreground">
                 99.98%
               </span>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800">
-              <div className="h-full w-[98%] rounded-full bg-blue-600" />
+            <div className="h-1.5 w-full rounded-full bg-muted">
+              <div className="h-full w-[98%] rounded-full bg-primary" />
             </div>
           </div>
 
           <div className="space-y-1">
             <div className="flex justify-between">
               <span className="text-zinc-500">Edge Cache Hit Ratio</span>
-              <span className="font-mono font-semibold text-zinc-900 dark:text-white">
+              <span className="font-mono font-semibold text-foreground">
                 94.2%
               </span>
             </div>
-            <div className="h-1.5 w-full rounded-full bg-zinc-100 dark:bg-zinc-800">
+            <div className="h-1.5 w-full rounded-full bg-muted">
               <div className="h-full w-[94%] rounded-full bg-emerald-500" />
             </div>
           </div>

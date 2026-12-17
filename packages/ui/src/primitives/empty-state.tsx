@@ -37,14 +37,14 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
         )}
         {...props}
       >
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-50 text-blue-600 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-blue-400">
+        <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-muted/40 text-blue-600 shadow-2xs dark:text-blue-400">
           {icon || <FolderSearch className="h-5 w-5" />}
         </div>
 
-        <h3 className="mt-4 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <h3 className="mt-4 text-sm font-semibold text-foreground">
           {title}
         </h3>
-        <p className="mt-1.5 max-w-sm text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+        <p className="mt-1.5 max-w-sm text-xs text-muted-foreground leading-relaxed">
           {description}
         </p>
 

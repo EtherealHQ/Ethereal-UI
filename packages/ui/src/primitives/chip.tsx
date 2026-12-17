@@ -15,7 +15,7 @@ export const Chip = React.forwardRef<HTMLSpanElement, ChipProps>(
         "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
         active
           ? "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300"
-          : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800",
+          : "border-border bg-card text-zinc-700 hover:bg-accent dark:text-zinc-300 ",
         className
       )}
       {...props}

@@ -90,7 +90,7 @@ export const PasswordInput = React.forwardRef<
 
         {showStrengthMeter && currentVal.length > 0 && (
           <div className="space-y-1 pt-0.5">
-            <div className="flex h-1 w-full gap-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+            <div className="flex h-1 w-full gap-1 overflow-hidden rounded-full bg-muted">
               {Array.from({ length: 4 }).map((_, idx) => (
                 <div
                   key={idx}
@@ -103,7 +103,7 @@ export const PasswordInput = React.forwardRef<
                 />
               ))}
             </div>
-            <div className="flex justify-between text-[10px] text-zinc-500 dark:text-zinc-400">
+            <div className="flex justify-between text-[10px] text-muted-foreground">
               <span>Password strength</span>
               <span className="font-medium">
                 {strengthLabels[calculatedScore]}

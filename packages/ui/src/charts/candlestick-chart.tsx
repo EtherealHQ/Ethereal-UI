@@ -422,7 +422,7 @@ export const CandlestickStatisticChart: React.FC<CandlestickStatisticChartProps>
   return (
     <div
       className={cn(
-        "rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 select-none",
+        "rounded-2xl border border-border bg-card p-5 shadow-xs select-none",
         className
       )}
     >
@@ -430,7 +430,7 @@ export const CandlestickStatisticChart: React.FC<CandlestickStatisticChartProps>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-zinc-100 pb-4 dark:border-zinc-800/80">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-semibold text-foreground">
               {title}
             </h3>
             <span
@@ -444,25 +444,25 @@ export const CandlestickStatisticChart: React.FC<CandlestickStatisticChartProps>
               {displayIsPositive ? <ArrowUpRight className="h-3 w-3 mr-0.5" /> : <ArrowDownRight className="h-3 w-3 mr-0.5" />}
               {displayChange}
             </span>
-            <span className="hidden sm:inline-flex items-center rounded-md border border-zinc-200/80 bg-zinc-50 px-1.5 py-0.5 text-[10px] font-mono text-zinc-600 dark:border-zinc-700/80 dark:bg-zinc-800 dark:text-zinc-300">
+            <span className="hidden sm:inline-flex items-center rounded-md border border-zinc-200/80 bg-zinc-50 px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground dark:border-zinc-700/80 dark:bg-zinc-800 ">
               Perp 50x
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {displaySubtitle}
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="text-right">
-            <div className="font-mono text-base font-bold text-zinc-900 dark:text-zinc-100">
+            <div className="font-mono text-base font-bold text-foreground">
               {displayPrice}
             </div>
             <div className="text-[10px] font-mono text-zinc-400">
               Mark: ${Math.round(lastCandle.close * 0.9998).toLocaleString()}
             </div>
           </div>
-          <div className="flex items-center rounded-lg border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-800 dark:bg-zinc-800/60">
+          <div className="flex items-center rounded-lg border border-border bg-zinc-50 p-0.5 dark:bg-zinc-800/60">
             {timeframes.map((t) => (
               <button
                 key={t}
@@ -471,8 +471,8 @@ export const CandlestickStatisticChart: React.FC<CandlestickStatisticChartProps>
                 className={cn(
                   "rounded-md px-2 py-0.5 text-[10px] font-medium transition cursor-pointer",
                   activeTimeframe === t
-                    ? "bg-white text-zinc-900 shadow-2xs dark:bg-zinc-700 dark:text-zinc-100"
-                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    ? "bg-white text-foreground shadow-2xs dark:bg-zinc-700 "
+                    : "text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-100"
                 )}
               >
                 {t}
@@ -483,7 +483,7 @@ export const CandlestickStatisticChart: React.FC<CandlestickStatisticChartProps>
       </div>
 
       {/* Trading Stats Ribbon */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100/80 pb-2.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-800/60 dark:text-zinc-400">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100/80 pb-2.5 font-mono text-[10px] text-muted-foreground dark:border-zinc-800/60 ">
         <div className="flex items-center gap-3">
           <span>High: <strong className="text-emerald-600 dark:text-emerald-400 font-semibold">${periodHigh.toLocaleString()}</strong></span>
           <span>Low: <strong className="text-rose-600 dark:text-rose-400 font-semibold">${periodLow.toLocaleString()}</strong></span>
@@ -750,7 +750,7 @@ export const CandlestickStatisticChart: React.FC<CandlestickStatisticChartProps>
                 stroke="currentColor"
                 strokeDasharray="2 2"
                 strokeWidth={1}
-                className="text-zinc-500 dark:text-zinc-400"
+                className="text-muted-foreground"
               />
 
               {/* Horizontal Crosshair Line */}
@@ -762,7 +762,7 @@ export const CandlestickStatisticChart: React.FC<CandlestickStatisticChartProps>
                 stroke="currentColor"
                 strokeDasharray="2 2"
                 strokeWidth={1}
-                className="text-zinc-500 dark:text-zinc-400"
+                className="text-muted-foreground"
               />
 
               {/* Price Tag on Right Axis */}

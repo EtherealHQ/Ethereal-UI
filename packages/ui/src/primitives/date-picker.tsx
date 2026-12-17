@@ -97,7 +97,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         <button
           type="button"
           className={cn(
-            "group inline-flex h-9 items-center justify-between gap-2.5 rounded-xl border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-900 shadow-2xs transition-colors hover:bg-zinc-50 hover:border-zinc-300 focus:outline-none focus:ring-2 focus:ring-primary/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800/80 dark:hover:border-zinc-700 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
+            "group inline-flex h-9 items-center justify-between gap-2.5 rounded-xl border border-border bg-card px-3 text-xs font-medium text-foreground shadow-2xs transition-colors hover:bg-zinc-50 hover:border-zinc-300 focus:outline-none focus:ring-2 focus:ring-primary/20 dark:hover:bg-zinc-800/80 dark:hover:border-zinc-700 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50",
             className
           )}
         >
@@ -113,7 +113,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
               role="button"
               tabIndex={0}
               onClick={handleClear}
-              className="rounded p-0.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+              className="rounded p-0.5 text-zinc-400 hover:bg-accent hover:text-zinc-600 dark:hover:text-zinc-200"
             >
               <X className="h-3 w-3" />
             </span>
@@ -125,7 +125,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         <PopoverPrimitive.Content
           align="start"
           sideOffset={6}
-          className="z-50 rounded-2xl border border-zinc-200/90 bg-white p-2 shadow-xl outline-none animate-in fade-in-0 zoom-in-95 dark:border-zinc-800 dark:bg-zinc-950"
+          className="z-50 rounded-2xl border border-zinc-200/90 bg-background p-2 shadow-xl outline-none animate-in fade-in-0 zoom-in-95 dark:border-zinc-800 "
         >
           {showPresets && (
             <div className="flex items-center gap-1.5 border-b border-zinc-100 dark:border-zinc-800/80 pb-2 px-1 mb-2">
@@ -134,7 +134,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                   key={p.label}
                   type="button"
                   onClick={() => handleSelect(p.getDate())}
-                  className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                  className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:bg-accent transition-colors cursor-pointer"
                 >
                   {p.label}
                 </button>
@@ -191,13 +191,13 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
         <button
           type="button"
           className={cn(
-            "inline-flex h-9 items-center gap-2.5 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer",
+            "inline-flex h-9 items-center gap-2.5 rounded-lg border border-border bg-card px-3 text-xs font-medium text-zinc-700 transition-colors hover:bg-accent focus:outline-none dark:text-zinc-200 cursor-pointer",
             className
           )}
         >
           <CalendarIcon className="h-3.5 w-3.5 text-zinc-400" />
           <span>{activePreset.label}</span>
-          <span className="hidden sm:inline border-l border-zinc-200 pl-2 text-[11px] text-zinc-400 dark:border-zinc-800">
+          <span className="hidden sm:inline border-l border-border pl-2 text-[11px] text-zinc-400 ">
             {activePreset.rangeText}
           </span>
         </button>
@@ -206,7 +206,7 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
         <PopoverPrimitive.Content
           align="end"
           sideOffset={6}
-          className="z-50 w-72 rounded-xl border border-zinc-200 bg-white p-2 text-zinc-900 shadow-lg focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+          className="z-50 w-72 rounded-xl border border-border bg-card p-2 text-foreground shadow-lg focus:outline-none "
         >
           <div className="px-2 py-1.5 text-[11px] font-medium text-zinc-400">
             Date range
@@ -225,8 +225,8 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
                   className={cn(
                     "flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs transition-colors cursor-pointer",
                     isSelected
-                      ? "bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
-                      : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      ? "bg-primary/10 text-primary"
+                      : "text-zinc-700 hover:bg-accent dark:text-zinc-300 "
                   )}
                 >
                   <span className="font-medium">{preset.label}</span>
@@ -262,7 +262,7 @@ export const ColorPicker: React.FC<{ className?: string }> = ({ className }) => 
   return (
     <div
       className={cn(
-        "inline-flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900",
+        "inline-flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 ",
         className
       )}
     >
@@ -275,7 +275,7 @@ export const ColorPicker: React.FC<{ className?: string }> = ({ className }) => 
           type="text"
           value={color}
           onChange={(e) => setColor(e.target.value)}
-          className="w-28 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-xs text-zinc-800 focus:outline-none dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
+          className="w-28 rounded-lg border border-border bg-zinc-50 px-2.5 py-1 font-mono text-xs text-zinc-800 focus:outline-none dark:bg-zinc-800 dark:text-zinc-200"
         />
       </div>
       <div className="flex items-center gap-1.5">
@@ -325,7 +325,7 @@ export const Carousel: React.FC<{
   return (
     <div
       className={cn(
-        "w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900",
+        "w-full max-w-md rounded-2xl border border-border bg-card p-5 ",
         className
       )}
     >
@@ -337,27 +337,27 @@ export const Carousel: React.FC<{
           <button
             type="button"
             onClick={() => setIdx((p) => (p - 1 + slides.length) % slides.length)}
-            className="rounded-lg border border-zinc-200 p-1 text-zinc-500 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800 cursor-pointer"
+            className="rounded-lg border border-border p-1 text-zinc-500 hover:bg-accent cursor-pointer"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={() => setIdx((p) => (p + 1) % slides.length)}
-            className="rounded-lg border border-zinc-200 p-1 text-zinc-500 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800 cursor-pointer"
+            className="rounded-lg border border-border p-1 text-zinc-500 hover:bg-accent cursor-pointer"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
       <div className="mt-4 space-y-1">
-        <div className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">
+        <div className="text-2xl font-semibold text-foreground">
           {current.metric}
         </div>
         <div className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
           {current.title}
         </div>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs text-muted-foreground">
           {current.subtitle}
         </p>
       </div>
@@ -426,7 +426,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
             : "border-zinc-300 bg-zinc-50/50 hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
         )}
       >
-        <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+        <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <UploadCloud className="h-4 w-4" />
         </div>
         <p className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
@@ -442,11 +442,11 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
           {files.map((file, idx) => (
             <div
               key={`${file.name}-${idx}`}
-              className="rounded-xl border border-zinc-200 bg-white p-3 space-y-2 dark:border-zinc-800 dark:bg-zinc-900"
+              className="rounded-xl border border-border bg-card p-3 space-y-2 "
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <FileText className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <FileText className="h-4 w-4 text-primary shrink-0" />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-medium text-zinc-800 dark:text-zinc-200">
                       {file.name}
@@ -463,7 +463,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
                     onClick={() =>
                       setFiles((prev) => prev.filter((_, i) => i !== idx))
                     }
-                    className="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-rose-500 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="rounded-md p-1 text-zinc-400 hover:bg-accent hover:text-rose-500 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

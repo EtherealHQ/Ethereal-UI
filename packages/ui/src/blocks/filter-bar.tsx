@@ -57,7 +57,7 @@ export const AdvancedFilterBar: React.FC<AdvancedFilterBarProps> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white p-3.5 space-y-3 dark:border-zinc-800 dark:bg-zinc-900",
+        "rounded-xl border border-border bg-card p-3.5 space-y-3 ",
         className
       )}
     >
@@ -110,17 +110,17 @@ export const AdvancedFilterBar: React.FC<AdvancedFilterBarProps> = ({
       </div>
 
       {pills.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 border-t border-zinc-200 pt-2.5 dark:border-zinc-800">
+        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-2.5 ">
           <span className="text-[11px] font-medium text-zinc-400">
             Active filters:
           </span>
           {pills.map((pill) => (
             <span
               key={pill.id}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-200"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-zinc-50 px-2.5 py-1 text-xs text-zinc-700 dark:bg-zinc-800/70 dark:text-zinc-200"
             >
               <span className="text-zinc-400">{pill.field}:</span>
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">
+              <span className="font-medium text-foreground">
                 {pill.value}
               </span>
               <button
@@ -140,7 +140,7 @@ export const AdvancedFilterBar: React.FC<AdvancedFilterBarProps> = ({
               setPills([])
               handleSearch("")
             }}
-            className="inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white ml-auto cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-zinc-900 dark:hover:text-white ml-auto cursor-pointer"
           >
             <RotateCcw className="h-3 w-3" />
             Clear all

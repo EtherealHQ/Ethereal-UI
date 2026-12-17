@@ -71,7 +71,7 @@ export const NumberInput = React.forwardRef<HTMLDivElement, NumberInputProps>(
       <div
         ref={ref}
         className={cn(
-          "w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-4 space-y-3 dark:border-zinc-800 dark:bg-zinc-900",
+          "w-full max-w-md rounded-2xl border border-border bg-card p-4 space-y-3 ",
           className
         )}
         {...props}
@@ -99,7 +99,7 @@ export const NumberInput = React.forwardRef<HTMLDivElement, NumberInputProps>(
             </SelectContent>
           </Select>
 
-          <div className="flex flex-1 items-center rounded-lg border border-zinc-200 bg-zinc-50/50 px-2 dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="flex flex-1 items-center rounded-lg border border-border bg-zinc-50/50 px-2 dark:bg-zinc-950">
             <DollarSign className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
             <input
               type="number"
@@ -108,7 +108,7 @@ export const NumberInput = React.forwardRef<HTMLDivElement, NumberInputProps>(
               max={max}
               step={step}
               onChange={(e) => updateValue(Number(e.target.value) || 0)}
-              className="h-9 w-full bg-transparent px-2 font-mono text-sm font-semibold text-zinc-900 focus:outline-none dark:text-zinc-100"
+              className="h-9 w-full bg-transparent px-2 font-mono text-sm font-semibold text-foreground focus:outline-none "
             />
           </div>
 

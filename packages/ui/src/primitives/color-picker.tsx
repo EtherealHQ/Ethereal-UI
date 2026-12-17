@@ -92,13 +92,13 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
   return (
     <div
       className={cn(
-        "inline-flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 w-full max-w-xs select-none",
+        "inline-flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 shadow-xs w-full max-w-xs select-none",
         className
       )}
     >
       {/* Header with Title and Current Swatch */}
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+        <span className="text-xs font-semibold text-foreground">
           {label}
         </span>
         <div className="flex items-center gap-2">
@@ -143,7 +143,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
                     "flex items-center gap-2 rounded-lg border px-2 py-1.5 text-left transition cursor-pointer text-xs",
                     isSelected
                       ? "border-blue-600 bg-blue-50/50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-200 shadow-2xs"
-                      : "border-zinc-200 bg-zinc-50/50 text-zinc-700 hover:border-zinc-300 hover:bg-zinc-100/70 dark:border-zinc-800 dark:bg-zinc-800/40 dark:text-zinc-300 dark:hover:border-zinc-700"
+                      : "border-border bg-zinc-50/50 text-zinc-700 hover:border-zinc-300 hover:bg-zinc-100/70 dark:bg-zinc-800/40 dark:text-zinc-300 dark:hover:border-zinc-700"
                   )}
                 >
                   <span
@@ -205,14 +205,14 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
               onChange={(e) => handleColorChange(e.target.value)}
               placeholder="#000000"
               maxLength={9}
-              className="w-full rounded-lg border border-zinc-200 bg-zinc-50/70 px-2.5 py-1.5 font-mono text-xs uppercase text-zinc-800 placeholder:text-zinc-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-200"
+              className="w-full rounded-lg border border-border bg-zinc-50/70 px-2.5 py-1.5 font-mono text-xs uppercase text-zinc-800 placeholder:text-zinc-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:bg-zinc-800/60 dark:text-zinc-200"
             />
           </div>
 
           <button
             type="button"
             onClick={() => nativeColorInputRef.current?.click()}
-            className="flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 text-[11px] font-medium text-zinc-700 transition hover:bg-zinc-50 active:scale-98 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 cursor-pointer shadow-2xs"
+            className="flex h-8 items-center gap-1.5 rounded-lg border border-border bg-white px-2.5 text-[11px] font-medium text-zinc-700 transition hover:bg-zinc-50 active:scale-98 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 cursor-pointer shadow-2xs"
             title="Open color spectrum picker"
           >
             <span>Picker</span>
@@ -222,7 +222,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
             <button
               type="button"
               onClick={handleEyedropper}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition hover:bg-zinc-50 hover:text-zinc-900 active:scale-98 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 cursor-pointer shadow-2xs"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-white text-muted-foreground transition hover:bg-zinc-50 hover:text-zinc-900 active:scale-98 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 cursor-pointer shadow-2xs"
               title="Pick color from screen (EyeDropper)"
               aria-label="Pick color from screen"
             >

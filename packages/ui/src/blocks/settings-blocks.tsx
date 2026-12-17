@@ -31,18 +31,18 @@ export const UserProfileFormBlock: React.FC<{ className?: string }> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900",
+        "rounded-xl border border-border bg-card p-6 space-y-6 ",
         className
       )}
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200 pb-5 dark:border-zinc-800">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-5 ">
         <div className="flex items-center gap-4">
           <Avatar fallback="SR" tint="blue" size="xl" status="online" />
           <div>
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-semibold text-foreground">
               Profile details
             </h3>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               Update your photo and personal details here.
             </p>
           </div>
@@ -88,7 +88,7 @@ export const UserProfileFormBlock: React.FC<{ className?: string }> = ({
         </div>
       </div>
 
-      <div className="flex items-center justify-end gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+      <div className="flex items-center justify-end gap-2 border-t border-border pt-4 ">
         <Button variant="outline" size="sm">
           Cancel
         </Button>
@@ -116,17 +116,17 @@ export const SecurityPasswordFormBlock: React.FC<{ className?: string }> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900",
+        "rounded-xl border border-border bg-card p-6 space-y-6 ",
         className
       )}
     >
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Shield className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <Shield className="h-4 w-4 text-primary" />
             Two-factor authentication &amp; sessions
           </h3>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-muted-foreground">
             Manage passkeys, authenticator apps, and active devices.
           </p>
         </div>
@@ -136,24 +136,24 @@ export const SecurityPasswordFormBlock: React.FC<{ className?: string }> = ({
       </div>
 
       <div className="space-y-3">
-        <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-800/40">
+        <div className="flex items-center justify-between rounded-xl border border-border bg-zinc-50/60 p-4 dark:bg-zinc-800/40">
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
+            <p className="text-xs font-medium text-foreground">
               Authenticator App (TOTP)
             </p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               Use a 6-digit verification code when signing in.
             </p>
           </div>
           <Switch checked={mfaEnabled} onCheckedChange={setMfaEnabled} />
         </div>
 
-        <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-zinc-800 dark:bg-zinc-800/40">
+        <div className="flex items-center justify-between rounded-xl border border-border bg-zinc-50/60 p-4 dark:bg-zinc-800/40">
           <div className="space-y-0.5">
-            <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
+            <p className="text-xs font-medium text-foreground">
               Passkey / Security Key
             </p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               Biometric or hardware key sign-in via WebAuthn.
             </p>
           </div>
@@ -161,16 +161,16 @@ export const SecurityPasswordFormBlock: React.FC<{ className?: string }> = ({
         </div>
       </div>
 
-      <div className="space-y-3 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+      <div className="space-y-3 border-t border-border pt-4 ">
         <div className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
           Active sessions
         </div>
-        <div className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+        <div className="divide-y divide-border rounded-xl border border-border">
           <div className="flex items-center justify-between p-3.5">
             <div className="flex items-center gap-3">
               <Laptop className="h-4 w-4 text-zinc-500" />
               <div>
-                <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
+                <p className="text-xs font-medium text-foreground">
                   MacBook Pro • Chrome 134 (Current)
                 </p>
                 <p className="text-[11px] text-zinc-500">
@@ -184,7 +184,7 @@ export const SecurityPasswordFormBlock: React.FC<{ className?: string }> = ({
             <div className="flex items-center gap-3">
               <Smartphone className="h-4 w-4 text-zinc-400" />
               <div>
-                <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
+                <p className="text-xs font-medium text-foreground">
                   iPhone 16 Pro • Safari
                 </p>
                 <p className="text-[11px] text-zinc-500">
@@ -244,16 +244,16 @@ export const TeamRbacTableBlock: React.FC<{ className?: string }> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900",
+        "rounded-xl border border-border bg-card overflow-hidden ",
         className
       )}
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200 p-5 dark:border-zinc-800">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border p-5 ">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <h3 className="text-sm font-semibold text-foreground">
             Team members
           </h3>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Manage who has access to this workspace and their permissions.
           </p>
         </div>
@@ -279,7 +279,7 @@ export const TeamRbacTableBlock: React.FC<{ className?: string }> = ({
         </Button>
       </div>
 
-      <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+      <div className="divide-y divide-border">
         {members.map((member, idx) => (
           <div
             key={member.id}
@@ -293,7 +293,7 @@ export const TeamRbacTableBlock: React.FC<{ className?: string }> = ({
                 size="default"
               />
               <div>
-                <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
+                <p className="text-xs font-medium text-foreground">
                   {member.name}
                 </p>
                 <p className="text-[11px] text-zinc-500">{member.email}</p>
@@ -335,35 +335,35 @@ export const BillingPlanCardBlock: React.FC<{ className?: string }> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border border-zinc-200 bg-white p-6 space-y-6 dark:border-zinc-800 dark:bg-zinc-900",
+        "rounded-xl border border-border bg-card p-6 space-y-6 ",
         className
       )}
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-200 pb-5 dark:border-zinc-800">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-5 ">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <h3 className="text-sm font-semibold text-foreground">
               Pro Plan
             </h3>
             <Badge variant="blue">Active</Badge>
           </div>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-muted-foreground">
             Includes unlimited projects, custom domains, and team collaboration.
           </p>
         </div>
         <div className="text-right">
-          <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+          <div className="text-2xl font-bold text-foreground">
             $49<span className="text-xs font-normal text-zinc-400">/month</span>
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50/50 p-4 space-y-2 dark:border-zinc-800 dark:bg-zinc-800/40">
+        <div className="rounded-xl border border-border bg-zinc-50/50 p-4 space-y-2 dark:bg-zinc-800/40">
           <Progress value={78} label="Team seats" showValue variant="blue" />
           <p className="text-[11px] text-zinc-500">39 of 50 seats used</p>
         </div>
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50/50 p-4 space-y-2 dark:border-zinc-800 dark:bg-zinc-800/40">
+        <div className="rounded-xl border border-border bg-zinc-50/50 p-4 space-y-2 dark:bg-zinc-800/40">
           <Progress
             value={44}
             label="Storage volume"
@@ -372,19 +372,19 @@ export const BillingPlanCardBlock: React.FC<{ className?: string }> = ({
           />
           <p className="text-[11px] text-zinc-500">44 GB of 100 GB</p>
         </div>
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50/50 p-4 space-y-2 dark:border-zinc-800 dark:bg-zinc-800/40">
+        <div className="rounded-xl border border-border bg-zinc-50/50 p-4 space-y-2 dark:bg-zinc-800/40">
           <Progress value={62} label="Monthly bandwidth" showValue variant="blue" />
           <p className="text-[11px] text-zinc-500">620 GB of 1 TB</p>
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-border p-4 ">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-zinc-50 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
             <CreditCard className="h-4 w-4" />
           </div>
           <div>
-            <p className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
+            <p className="text-xs font-medium text-foreground">
               Visa ending in 4242
             </p>
             <p className="text-[11px] text-zinc-500">

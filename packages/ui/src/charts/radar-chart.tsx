@@ -13,7 +13,7 @@ export interface RadarSeriesItem {
 
 const DEFAULT_RADAR_AXES = ["Reasoning", "Coding", "Mathematics", "Multimodal", "Low Latency", "Safety"]
 const DEFAULT_RADAR_SERIES: RadarSeriesItem[] = [
-  { name: "Gemini 3.1 Pro", color: "#2563eb", values: [95, 92, 88, 96, 90, 94] },
+  { name: "Gemini 3.1 Pro", color: "var(--primary)", values: [95, 92, 88, 96, 90, 94] },
   { name: "Claude 3.5 Sonnet", color: "#f59e0b", values: [94, 95, 86, 89, 85, 96] },
 ]
 
@@ -52,15 +52,15 @@ export const RadarStatisticChart: React.FC<RadarStatisticChartProps> = ({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 select-none",
+        "rounded-2xl border border-border bg-card p-5 shadow-xs select-none",
         className
       )}
     >
       <div className="border-b border-zinc-100 pb-3 dark:border-zinc-800/80">
-        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <h3 className="text-sm font-semibold text-foreground">
           {title}
         </h3>
-        <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {subtitle}
         </p>
       </div>

@@ -39,17 +39,17 @@ export const FunnelStatisticChart: React.FC<FunnelStatisticChartProps> = ({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 select-none",
+        "rounded-2xl border border-border bg-card p-5 shadow-xs select-none",
         className
       )}
     >
       <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800/80">
         <div>
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Filter className="h-4 w-4 text-blue-500" />
             {title}
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {subtitle}
           </p>
         </div>
@@ -80,11 +80,11 @@ export const FunnelStatisticChart: React.FC<FunnelStatisticChartProps> = ({
               )}
             >
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs mb-2">
-                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                <span className="font-semibold text-foreground">
                   {idx + 1}. {stage.name}
                 </span>
                 <div className="flex items-center gap-2 font-mono">
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                  <span className="font-bold text-foreground">
                     {stage.count.toLocaleString()}
                   </span>
                   <span className="text-[11px] text-zinc-400">
