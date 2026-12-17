@@ -44,12 +44,3 @@ export interface PlaygroundSpec {
   render: (values: Record<string, ControlValue>) => React.ReactNode
   generateCode: (values: Record<string, ControlValue>) => string
 }
-
-export type StageSurface = "auto" | "light" | "dark"
-
-export interface PlaygroundThemePreset {
-  id: string
-  label: string
-  swatch: string
-  vars: Record<string, string>
-}
