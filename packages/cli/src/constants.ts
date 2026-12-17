@@ -104,6 +104,7 @@ export const SOURCE_FILE_MAP: Record<string, string> = {
   "workspace-settings": "templates/workspace-settings.tsx",
   "ai-agent-workspace": "templates/ai-agent-workspace.tsx",
   "fintech-trading-desk": "templates/fintech-trading-desk.tsx",
+  "crm-pipeline": "templates/crm-pipeline.tsx",
 }
 
 export const CN_HELPER_SOURCE = `import { clsx, type ClassValue } from "clsx"
