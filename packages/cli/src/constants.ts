@@ -1,4 +1,4 @@
-export const CLI_VERSION = "1.0.0"
+export const CLI_VERSION = "1.1.0"
 
 export const DEFAULT_REGISTRY_URL = "https://ethereal-ui.saefulrohman.dev/registry"
 export const THEMES_BASE_URL = "https://ethereal-ui.saefulrohman.dev/themes"
