@@ -16,7 +16,7 @@
     <a href="https://ethereal-ui.saefulrohman.dev/components"><strong>58+ Primitives</strong></a> ·
     <a href="https://ethereal-ui.saefulrohman.dev/charts"><strong>12 Statistical Charts</strong></a> ·
     <a href="https://ethereal-ui.saefulrohman.dev/blocks"><strong>22+ Enterprise &amp; AI Blocks</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/templates"><strong>SaaS Templates</strong></a> ·
+    <a href="https://ethereal-ui.saefulrohman.dev/templates"><strong>6 SaaS Templates</strong></a> ·
     <a href="https://ethereal-ui.saefulrohman.dev/themes"><strong>870+ Themes</strong></a>
   </p>
 </div>
@@ -29,12 +29,14 @@ Most modern UI ecosystems lock their most valuable **Application Shells**, **Mul
 
 **Ethereal UI (`@etherealui/react`)** is built to democratize enterprise interface engineering:
 
-- **100% Free & Open-Source Enterprise Blocks**: Every primitive, zero-dependency SVG chart, complex data table, AI/Agentic block, FinTech/HRMS workflow, and full-page SaaS template is completely free under the [MIT License](./LICENSE).
+- **100% Free & Open-Source Enterprise Blocks**: Every primitive, zero-dependency SVG chart, complex data table, AI/Agentic block, FinTech/HRMS workflow, and full-page multi-view SaaS template is completely free under the [MIT License](./LICENSE).
 - **Balanced High-Contrast Light & Dark Mode**: Engineered with crisp `1px` structural borders, high-contrast outlines, and semantic OKLCH CSS variables that look equally sharp in both Light Mode and Dark Mode.
 - **870+ Community OKLCH Theme Presets**: Browse, live-preview, and install 870+ color palettes directly from the [Theme Explorer](https://ethereal-ui.saefulrohman.dev/themes) or via `npx @etherealui/cli@latest theme add <slug>`.
+- **Interactive Props Playground**: Tweak component variants, sizes, states, and copy live-generated TSX directly inside the [documentation](https://ethereal-ui.saefulrohman.dev/components).
+- **AI-Ready MCP Server (`@etherealui/mcp`)**: Connect Cursor, Claude Desktop, or Windsurf directly to the Ethereal UI registry via Model Context Protocol so AI agents can search components, read source code, and generate installation commands.
 - **Tailwind CSS v4 Native**: Zero legacy `tailwind.config.js` overhead—powered by `@import "tailwindcss";` and native `@theme` tokens.
-- **Headless WAI-ARIA Accessibility**: Built on top of **Radix UI Primitives** and **Class Variance Authority (CVA)** with full keyboard navigation and strict TypeScript types.
-- **Dual Consumption Workflow**: Install `@etherealui/react` directly from NPM **or** copy source code into your project via `@etherealui/cli` and our `shadcn`-compatible JSON Registry (`/registry/[slug].json`).
+- **Headless WAI-ARIA Accessibility**: Built on top of **Radix UI Primitives** and **Class Variance Authority (CVA)** with full keyboard navigation, strict TypeScript types, and automated `vitest-axe` checks.
+- **Dual Consumption Workflow**: Install `@etherealui/react` directly from NPM **or** copy & sync source code into your project via `@etherealui/cli` (`add`, `diff`, `update`) and our `shadcn`-compatible JSON Registry (`/registry/[slug].json`).
 - **Bilingual Documentation (`EN | ID`)**: Full core guides available in both English and Indonesian with a live language switcher.
 
 ---
@@ -63,19 +65,40 @@ Import the Ethereal UI stylesheet in your application's root CSS or entry file:
 @import "@etherealui/react/styles.css";
 ```
 
-### Option 2: Copy Source via CLI (`@etherealui/cli`)
+### Option 2: Copy & Sync Source via CLI (`@etherealui/cli`)
 
-Prefer owning the source code directly in your repository? Use the official CLI to scaffold components, blocks, and OKLCH themes:
+Prefer owning the source code directly in your repository? Use the official CLI to scaffold, diff, and update components, blocks, templates, and OKLCH themes:
 
 ```bash
 # Initialize config & cn() utility
 npx @etherealui/cli@latest init
 
-# Add primitives, charts, or enterprise blocks
-npx @etherealui/cli@latest add button data-table candlestick-chart ai-chat-thread
+# Add primitives, charts, blocks, or full SaaS templates
+npx @etherealui/cli@latest add button data-table candlestick-chart crm-pipeline
+
+# Compare local components against upstream registry updates
+npx @etherealui/cli@latest diff --verbose
+
+# Update outdated local components in one command
+npx @etherealui/cli@latest update --all
 
 # Install any of the 870+ OKLCH theme presets
 npx @etherealui/cli@latest theme add cyberpunk
+```
+
+### Option 3: Connect AI Coding Agents via MCP (`@etherealui/mcp`)
+
+Give Cursor, Claude Desktop, or Windsurf direct access to Ethereal UI's component catalog, source code, and CLI workflows:
+
+```json
+{
+  "mcpServers": {
+    "ethereal-ui": {
+      "command": "npx",
+      "args": ["-y", "@etherealui/mcp@latest"]
+    }
+  }
+}
 ```
 
 ---
@@ -158,7 +181,7 @@ export default function ExecutiveDashboard() {
 | **Base Primitives** | **58** | `Accordion`, `Alert`, `AlertDialog`, `Announcement`, `AspectRatio`, `Avatar`, `Badge`, `Breadcrumb`, `Button`, `ButtonGroup`, `Calendar`, `Card`, `Carousel`, `Checkbox`, `Chip`, `CloseButton`, `Collapsible`, `ColorPicker`, `Combobox`, `CommandPalette`, `ContextMenuBox`, `CopyButton`, `DateCalendar`, `DatePicker`, `DateRangePicker`, `DescriptionList`, `Dialog`, `Divider`, `Drawer`, `DropdownMenu`, `EmptyState`, `FileDropzone`, `FormField`, `HoverCard`, `IconButton`, `Input`, `Kbd`, `Modal`, `NumberInput`, `OtpInput`, `Pagination`, `PasswordInput`, `Popover`, `Progress`, `RadioGroup`, `Rating`, `SegmentedControl`, `Select`, `Sheet`, `Skeleton`, `Slider`, `Spinner`, `Stepper`, `Switch`, `Table`, `Tabs`, `TagInput`, `Textarea`, `Timeline`, `ToastCard`, `Tooltip` |
 | **Statistical Charts** | **12** | `AreaStatisticChart`, `BarStatisticChart`, `LineStatisticChart`, `DonutStatisticChart`, `RadialStatisticChart`, `HeatmapStatisticChart`, `CandlestickChart`, `DepthChart`, `RadarChart`, `FunnelChart`, `GaugeChart`, `TreemapChart` |
 | **Enterprise & AI Blocks** | **22** | `AppShell`, `SidebarShell`, `HeaderNavbar`, `PageHeaderBar`, `StatCard`, `ProgressMetricCard`, `MultiMetricGrid`, `EnterpriseDataTable`, `AdvancedFilterBar`, `UserProfileFormBlock`, `TeamRbacTableBlock`, `SecurityPasswordFormBlock`, `BillingPlanCardBlock`, `LoginForm`, `PromptComposer`, `AiChatThread`, `AgentProgress`, `TokenUsage`, `KanbanBoard`, `ApprovalWorkflow`, `TransactionLedger`, `OrgDirectory`, `EventScheduler`, `SystemHealth`, `NotificationCenter` |
-| **SaaS Templates** | **3+** | `ExecutiveAnalyticsTemplate`, `ControlTowerTemplate`, `WorkspaceSettingsTemplate` (plus `InteractiveShell`) |
+| **SaaS Templates** | **6** | `ExecutiveAnalyticsTemplate`, `ControlTowerTemplate`, `WorkspaceSettingsTemplate`, `AiAgentWorkspaceTemplate`, `FintechTradingDeskTemplate`, `CrmPipelineTemplate` (plus `InteractiveShell`) |
 
 ---
 
@@ -169,13 +192,14 @@ Ethereal UI is organized as a high-performance **pnpm + Turborepo** monorepo:
 ```text
 ethereal-ui/
 ├── .changeset/                 # Changesets versioning & automated release notes
-├── .github/workflows/          # GitHub Actions CI/CD (release.yml & deploy-docs.yml)
+├── .github/workflows/          # GitHub Actions CI/CD (ci.yml, deploy-docs.yml, release.yml, scheduled-merge.yml)
 ├── .husky/                     # Pre-commit quality gate (ESLint + tsc + Astro build)
 ├── apps/
-│   └── docs/                   # Astro v5 Bilingual Documentation, Registry & Theme Explorer
+│   └── docs/                   # Astro v5 Bilingual Documentation, Props Playground, Registry & Theme Explorer
 ├── packages/
-│   ├── ui/                     # @etherealui/react source, Tailwind v4 tokens & tsup bundler
-│   └── cli/                    # @etherealui/cli scaffolding & theme installer
+│   ├── ui/                     # @etherealui/react source, Tailwind v4 tokens, Vitest + axe tests & tsup bundler
+│   ├── cli/                    # @etherealui/cli scaffolding, diff/update sync & OKLCH theme installer
+│   └── mcp/                    # @etherealui/mcp stdio Model Context Protocol server for AI coding agents
 ├── scripts/                    # Theme sync & build automation scripts
 ├── ETHEREAL_AGENT_GUIDE.md     # AI agent reference & component usage guide
 ├── CONTRIBUTING.md             # Contributor setup, coding standards & PR workflow
@@ -197,7 +221,10 @@ pnpm dev
 # Run ESLint & strict TypeScript typechecking across workspaces
 pnpm lint
 
-# Build @etherealui/react, @etherealui/cli, and static documentation routes
+# Run unit & accessibility (vitest-axe) tests across packages
+pnpm test
+
+# Build @etherealui/react, @etherealui/cli, @etherealui/mcp, and static documentation routes
 pnpm build
 ```
 

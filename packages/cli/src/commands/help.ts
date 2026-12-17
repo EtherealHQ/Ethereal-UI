@@ -30,7 +30,7 @@ export function printHelp() {
     `  ${c.cyan}theme list [query]${c.reset}    Browse and search community OKLCH themes`
   )
   console.log(
-    `  ${c.cyan}list${c.reset}                  List all 97+ available primitives, charts, blocks & templates\n`
+    `  ${c.cyan}list${c.reset}                  List all 98+ available primitives, charts, blocks & templates\n`
   )
   console.log(`${c.bold}Options:${c.reset}`)
   console.log(
