@@ -192,7 +192,7 @@ Ethereal UI is organized as a high-performance **pnpm + Turborepo** monorepo:
 ```text
 ethereal-ui/
 ├── .changeset/                 # Changesets versioning & automated release notes
-├── .github/workflows/          # GitHub Actions CI/CD (ci.yml, deploy-docs.yml, release.yml, scheduled-merge.yml)
+├── .github/workflows/          # GitHub Actions CI/CD (ci.yml, deploy-docs.yml, release.yml)
 ├── .husky/                     # Pre-commit quality gate (ESLint + tsc + Astro build)
 ├── apps/
 │   └── docs/                   # Astro v5 Bilingual Documentation, Props Playground, Registry & Theme Explorer
