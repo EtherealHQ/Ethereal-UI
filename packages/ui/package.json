@@ -1,7 +1,7 @@
 {
   "name": "@etherealui/react",
-  "version": "1.1.0",
-  "description": "Free, Open-Source, Modern, Dark-First Enterprise Dashboard Blocks & Component System for React",
+  "version": "1.1.1",
+  "description": "Free, Open-Source, Modern Enterprise Dashboard Blocks & Component System for React",
   "license": "MIT",
   "author": "Saeful Rohman <saefulrohmandevelopers@gmail.com> (https://saefulrohman.dev)",
   "homepage": "https://ethereal-ui.saefulrohman.dev",

@@ -1,6 +1,6 @@
 {
   "name": "@etherealui/cli",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Official CLI for Ethereal UI (@etherealui/react) — scaffold enterprise React components, charts, and dashboard blocks from the JSON Registry.",
   "license": "MIT",
   "author": "Saeful Rohman <saefulrohmandevelopers@gmail.com> (https://saefulrohman.dev)",

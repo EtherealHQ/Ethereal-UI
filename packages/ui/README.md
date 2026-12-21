@@ -60,7 +60,9 @@ export default function Dashboard() {
 - **58+ Accessible Primitives** built on Radix UI & CVA with balanced high-contrast Light & Dark mode
 - **12 Zero-Dependency SVG Charts** including Area, Bar, Line, Donut, Radial, Heatmap, Candlestick, Depth, Radar, Funnel, Gauge, and Treemap
 - **22+ Enterprise & AI Blocks** covering App Shells, Data Tables, AI Chat & Agent Progress, FinTech Ledgers, and HRMS Workflows
-- **870+ OKLCH Theme Presets** ready to install via [`@etherealui/cli`](https://www.npmjs.com/package/@etherealui/cli)
+- **6 Full Multi-View SaaS Templates** including Executive Analytics, Control Tower, Workspace Settings, AI Agent Command Center, FinTech Trading Desk, and CRM & Deal Pipeline
+- **870+ OKLCH Theme Presets** backed by semantic Tailwind v4 tokens, ready to install & sync via [`@etherealui/cli`](https://www.npmjs.com/package/@etherealui/cli) (`add`, `diff`, `update`, `theme`)
+- **AI Agent MCP Server** via [`@etherealui/mcp`](https://www.npmjs.com/package/@etherealui/mcp) for Cursor, Claude Desktop, and Windsurf
 
 ---
 
@@ -68,6 +70,7 @@ export default function Dashboard() {
 
 - **Official Documentation (EN & ID)**: [https://ethereal-ui.saefulrohman.dev](https://ethereal-ui.saefulrohman.dev)
 - **CLI Package**: [`@etherealui/cli`](https://www.npmjs.com/package/@etherealui/cli)
+- **MCP Server**: [`@etherealui/mcp`](https://www.npmjs.com/package/@etherealui/mcp)
 - **GitHub Repository**: [https://github.com/XenchinRyu7/Ethereal-UI](https://github.com/XenchinRyu7/Ethereal-UI)
 - **Author**: [Saeful Rohman (`saefulrohman.dev`)](https://saefulrohman.dev)
 
