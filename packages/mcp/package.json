@@ -1,6 +1,6 @@
 {
   "name": "@etherealui/mcp",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Official Model Context Protocol (MCP) server for Ethereal UI — lets AI coding agents browse components, fetch source code, and search 870+ OKLCH themes.",
   "license": "MIT",
   "author": "Saeful Rohman <saefulrohmandevelopers@gmail.com> (https://saefulrohman.dev)",

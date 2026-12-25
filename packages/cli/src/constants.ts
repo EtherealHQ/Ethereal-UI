@@ -1,4 +1,4 @@
-export const CLI_VERSION = "1.1.1"
+export const CLI_VERSION = "1.1.2"
 
 export const DEFAULT_REGISTRY_URL = "https://ethereal-ui.js.org/registry"
 export const THEMES_BASE_URL = "https://ethereal-ui.js.org/themes"

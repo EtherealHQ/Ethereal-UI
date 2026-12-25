@@ -37,7 +37,7 @@ async function handleRequest(req: JsonRpcRequest) {
         },
         serverInfo: {
           name: "@etherealui/mcp",
-          version: "1.1.1",
+          version: "1.1.2",
         },
       },
     })
