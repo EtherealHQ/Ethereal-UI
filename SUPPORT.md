@@ -8,10 +8,10 @@ Need help integrating **Ethereal UI (`@etherealui/react`)**, customizing Tailwin
 
 Before opening an issue, please check our comprehensive documentation and interactive component playground:
 
-- **Documentation & Live Playground**: [https://ethereal-ui.saefulrohman.dev](https://ethereal-ui.saefulrohman.dev)
-- **Installation Guide**: [https://ethereal-ui.saefulrohman.dev/docs/installation](https://ethereal-ui.saefulrohman.dev/docs/installation)
-- **Theming & Dark Mode Tokens**: [https://ethereal-ui.saefulrohman.dev/docs/theming](https://ethereal-ui.saefulrohman.dev/docs/theming)
-- **CLI & JSON Registry**: [https://ethereal-ui.saefulrohman.dev/docs/cli-registry](https://ethereal-ui.saefulrohman.dev/docs/cli-registry)
+- **Documentation & Live Playground**: [https://ethereal-ui.js.org](https://ethereal-ui.js.org)
+- **Installation Guide**: [https://ethereal-ui.js.org/docs/installation](https://ethereal-ui.js.org/docs/installation)
+- **Theming & Dark Mode Tokens**: [https://ethereal-ui.js.org/docs/theming](https://ethereal-ui.js.org/docs/theming)
+- **CLI & JSON Registry**: [https://ethereal-ui.js.org/docs/cli-registry](https://ethereal-ui.js.org/docs/cli-registry)
 
 ---
 

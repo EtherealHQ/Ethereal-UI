@@ -5,7 +5,7 @@ import mdx from "@astrojs/mdx"
 import tailwindcss from "@tailwindcss/vite"
 
 export default defineConfig({
-  site: "https://ethereal-ui.saefulrohman.dev",
+  site: "https://ethereal-ui.js.org",
   integrations: [react(), mdx()],
   markdown: {
     shikiConfig: {

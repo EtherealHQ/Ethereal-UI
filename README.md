@@ -7,17 +7,17 @@
 
   [![NPM Version](https://img.shields.io/npm/v/@etherealui/react?style=flat-square&logo=npm&color=2563eb&label=%40etherealui%2Freact)](https://www.npmjs.com/package/@etherealui/react)
   [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg?style=flat-square)](./LICENSE)
-  [![Astro Docs](https://img.shields.io/badge/Docs-Astro%20v5-ff5d01?style=flat-square&logo=astro&logoColor=white)](https://ethereal-ui.saefulrohman.dev)
+  [![Astro Docs](https://img.shields.io/badge/Docs-Astro%20v5-ff5d01?style=flat-square&logo=astro&logoColor=white)](https://ethereal-ui.js.org)
   [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4.0-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
   [![Build Status](https://img.shields.io/github/actions/workflow/status/XenchinRyu7/Ethereal-UI/release.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=Build%20%26%20Release)](https://github.com/XenchinRyu7/Ethereal-UI/actions)
 
   <p align="center">
-    <a href="https://ethereal-ui.saefulrohman.dev"><strong>Explore Documentation (EN &amp; ID)</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/components"><strong>58+ Primitives</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/charts"><strong>12 Statistical Charts</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/blocks"><strong>22+ Enterprise &amp; AI Blocks</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/templates"><strong>6 SaaS Templates</strong></a> ·
-    <a href="https://ethereal-ui.saefulrohman.dev/themes"><strong>870+ Themes</strong></a>
+    <a href="https://ethereal-ui.js.org"><strong>Explore Documentation (EN &amp; ID)</strong></a> ·
+    <a href="https://ethereal-ui.js.org/components"><strong>58+ Primitives</strong></a> ·
+    <a href="https://ethereal-ui.js.org/charts"><strong>12 Statistical Charts</strong></a> ·
+    <a href="https://ethereal-ui.js.org/blocks"><strong>22+ Enterprise &amp; AI Blocks</strong></a> ·
+    <a href="https://ethereal-ui.js.org/templates"><strong>6 SaaS Templates</strong></a> ·
+    <a href="https://ethereal-ui.js.org/themes"><strong>870+ Themes</strong></a>
   </p>
 </div>
 
@@ -31,8 +31,8 @@ Most modern UI ecosystems lock their most valuable **Application Shells**, **Mul
 
 - **100% Free & Open-Source Enterprise Blocks**: Every primitive, zero-dependency SVG chart, complex data table, AI/Agentic block, FinTech/HRMS workflow, and full-page multi-view SaaS template is completely free under the [MIT License](./LICENSE).
 - **Balanced High-Contrast Light & Dark Mode**: Engineered with crisp `1px` structural borders, high-contrast outlines, and semantic OKLCH CSS variables that look equally sharp in both Light Mode and Dark Mode.
-- **870+ Community OKLCH Theme Presets**: Browse, live-preview, and install 870+ color palettes directly from the [Theme Explorer](https://ethereal-ui.saefulrohman.dev/themes) or via `npx @etherealui/cli@latest theme add <slug>`.
-- **Interactive Props Playground**: Tweak component variants, sizes, states, and copy live-generated TSX directly inside the [documentation](https://ethereal-ui.saefulrohman.dev/components).
+- **870+ Community OKLCH Theme Presets**: Browse, live-preview, and install 870+ color palettes directly from the [Theme Explorer](https://ethereal-ui.js.org/themes) or via `npx @etherealui/cli@latest theme add <slug>`.
+- **Interactive Props Playground**: Tweak component variants, sizes, states, and copy live-generated TSX directly inside the [documentation](https://ethereal-ui.js.org/components).
 - **AI-Ready MCP Server (`@etherealui/mcp`)**: Connect Cursor, Claude Desktop, or Windsurf directly to the Ethereal UI registry via Model Context Protocol so AI agents can search components, read source code, and generate installation commands.
 - **Tailwind CSS v4 Native**: Zero legacy `tailwind.config.js` overhead—powered by `@import "tailwindcss";` and native `@theme` tokens.
 - **Headless WAI-ARIA Accessibility**: Built on top of **Radix UI Primitives** and **Class Variance Authority (CVA)** with full keyboard navigation, strict TypeScript types, and automated `vitest-axe` checks.
@@ -232,7 +232,7 @@ pnpm build
 
 ## 🔗 Links & Resources
 
-- **Official Documentation & Playground**: [https://ethereal-ui.saefulrohman.dev](https://ethereal-ui.saefulrohman.dev)
+- **Official Documentation & Playground**: [https://ethereal-ui.js.org](https://ethereal-ui.js.org)
 - **NPM Package Registry**: [https://www.npmjs.com/package/@etherealui/react](https://www.npmjs.com/package/@etherealui/react)
 - **Author's Personal Website**: [https://saefulrohman.dev](https://saefulrohman.dev)
 - **Contributing Guide**: [CONTRIBUTING.md](./CONTRIBUTING.md)

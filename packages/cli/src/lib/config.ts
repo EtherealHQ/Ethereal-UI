@@ -23,7 +23,7 @@ export async function loadConfig(cwd: string): Promise<EtherealConfig> {
     }
   }
   return {
-    $schema: "https://ethereal-ui.saefulrohman.dev/schema/registry.json",
+    $schema: "https://ethereal-ui.js.org/schema/registry.json",
     registryUrl: process.env.ETHEREAL_REGISTRY_URL || DEFAULT_REGISTRY_URL,
     componentsDir: "src/components/ui",
     utilsDir: "src/components/utils",

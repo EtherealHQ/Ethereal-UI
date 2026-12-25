@@ -1,7 +1,7 @@
 export const DEFAULT_REGISTRY_URL =
-  process.env.ETHEREAL_REGISTRY_URL || "https://ethereal-ui.saefulrohman.dev/registry"
+  process.env.ETHEREAL_REGISTRY_URL || "https://ethereal-ui.js.org/registry"
 export const DEFAULT_THEMES_URL =
-  process.env.ETHEREAL_THEMES_URL || "https://ethereal-ui.saefulrohman.dev/themes"
+  process.env.ETHEREAL_THEMES_URL || "https://ethereal-ui.js.org/themes"
 
 export interface McpToolDefinition {
   name: string

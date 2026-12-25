@@ -44,6 +44,6 @@ npx @etherealui/cli@latest list
 
 ## 🔗 Links
 
-- **Documentation & Live Playground**: [https://ethereal-ui.saefulrohman.dev](https://ethereal-ui.saefulrohman.dev)
+- **Documentation & Live Playground**: [https://ethereal-ui.js.org](https://ethereal-ui.js.org)
 - **React Package**: [`@etherealui/react`](https://www.npmjs.com/package/@etherealui/react)
 - **GitHub Repository**: [https://github.com/XenchinRyu7/Ethereal-UI](https://github.com/XenchinRyu7/Ethereal-UI)

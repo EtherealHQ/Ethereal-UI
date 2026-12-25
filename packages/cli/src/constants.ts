@@ -1,7 +1,7 @@
 export const CLI_VERSION = "1.1.1"
 
-export const DEFAULT_REGISTRY_URL = "https://ethereal-ui.saefulrohman.dev/registry"
-export const THEMES_BASE_URL = "https://ethereal-ui.saefulrohman.dev/themes"
+export const DEFAULT_REGISTRY_URL = "https://ethereal-ui.js.org/registry"
+export const THEMES_BASE_URL = "https://ethereal-ui.js.org/themes"
 export const GITHUB_RAW_BASE =
   "https://raw.githubusercontent.com/XenchinRyu7/Ethereal-UI/main/packages/ui/src"
 

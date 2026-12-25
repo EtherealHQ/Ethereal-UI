@@ -6,7 +6,7 @@ import {
   TEMPLATE_ITEMS,
 } from "../data/registry-catalog"
 
-const SITE_URL = "https://ethereal-ui.saefulrohman.dev"
+const SITE_URL = "https://ethereal-ui.js.org"
 
 export const GET: APIRoute = async () => {
   const lines: string[] = [
@@ -14,11 +14,11 @@ export const GET: APIRoute = async () => {
     "",
     "> Free, Open-Source, Modern Light & Dark Mode React Component System, AI & Agentic Blocks, Statistical SVG Charts, and Enterprise FinTech / HRMS Dashboard Blocks built with Tailwind CSS v4 and Radix UI.",
     "",
-    "- Website: https://ethereal-ui.saefulrohman.dev",
+    "- Website: https://ethereal-ui.js.org",
     "- NPM Package (React UI): https://www.npmjs.com/package/@etherealui/react",
     "- NPM Package (CLI): https://www.npmjs.com/package/@etherealui/cli",
     "- GitHub Repository: https://github.com/XenchinRyu7/Ethereal-UI",
-    "- Registry Index JSON: https://ethereal-ui.saefulrohman.dev/registry/index.json",
+    "- Registry Index JSON: https://ethereal-ui.js.org/registry/index.json",
     "",
     "## Quick Installation",
     "- Install via NPM: `pnpm add @etherealui/react lucide-react clsx tailwind-merge`",

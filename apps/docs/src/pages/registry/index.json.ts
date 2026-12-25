@@ -3,7 +3,7 @@ import { REGISTRY_ITEMS } from "../../data/registry-catalog"
 
 export const GET: APIRoute = async () => {
   const payload = {
-    $schema: "https://ethereal-ui.saefulrohman.dev/schema/registry.json",
+    $schema: "https://ethereal-ui.js.org/schema/registry.json",
     name: "@etherealui/react",
     version: "0.0.4",
     license: "MIT",

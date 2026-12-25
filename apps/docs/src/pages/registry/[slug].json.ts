@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ props }) => {
   const rawSource = (matchedKey && rawUiFiles[matchedKey]) || item.code
 
   const payload = {
-    $schema: "https://ethereal-ui.saefulrohman.dev/schema/registry-item.json",
+    $schema: "https://ethereal-ui.js.org/schema/registry-item.json",
     name: item.slug,
     title: item.title,
     type: `registry:${item.category}`,

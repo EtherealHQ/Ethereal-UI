@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro"
 import { REGISTRY_ITEMS } from "../data/registry-catalog"
 
-const SITE_URL = "https://ethereal-ui.saefulrohman.dev"
+const SITE_URL = "https://ethereal-ui.js.org"
 
 export const GET: APIRoute = async () => {
   const lastMod = new Date().toISOString().split("T")[0]

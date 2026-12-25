@@ -126,7 +126,7 @@ Ethereal UI dynamically computes the neutral grayscale using linear Oklab interp
 > Theming is activated via the `data-color-theme` attribute on the root `<html>` element.
 
 To apply an Ethereal UI theme preset:
-1. Download via CLI (`npx @etherealui/cli theme add <theme-name>`) or fetch from `https://ethereal-ui.saefulrohman.dev/themes/<theme-name>.css`.
+1. Download via CLI (`npx @etherealui/cli theme add <theme-name>`) or fetch from `https://ethereal-ui.js.org/themes/<theme-name>.css`.
 2. Add `data-color-theme="custom"` (or the theme name) to the root `<html>` element.
 3. Paste the `:root` and `.dark` variables into your `globals.css` or link the CSS file in `<head>`.
 

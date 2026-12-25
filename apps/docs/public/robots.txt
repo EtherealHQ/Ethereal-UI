@@ -20,6 +20,6 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Host: https://ethereal-ui.saefulrohman.dev
-Sitemap: https://ethereal-ui.saefulrohman.dev/sitemap.xml
+Host: https://ethereal-ui.js.org
+Sitemap: https://ethereal-ui.js.org/sitemap.xml
 
